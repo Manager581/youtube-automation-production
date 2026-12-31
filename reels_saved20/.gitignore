@@ -1,0 +1,14 @@
+frames/
+stills/
+out/
+.pv/
+__pycache__/
+*.log
+*.mp4
+*.wav
+*_sheet.png
+recheck.png
+bench12/
+bench24/
+*.png
+*.mp3

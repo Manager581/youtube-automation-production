@@ -1,0 +1,3 @@
+WH, YE = (255,255,255,255), (255,210,63,255)
+def c(a, b, y, *lines, st=4): return dict(a=a, b=b, y=y, stagger=st, lines=list(lines), shade=.42)
+CUES = [c(-40,80,190,("One camera move.",104,WH),("No cuts.",116,YE)), c(126,196,190,("Through a keyhole,",100,WH)), c(204,262,190,("across a room,",110,WH)), c(270,350,190,("into a clock.",120,YE)), c(398,470,190,("Past the gears,",110,WH)), c(478,540,190,("to the part",104,WH),("that makes it tick.",100,YE)), c(552,626,190,("That is the tick.",108,WH)), c(640,728,190,("Now all the way",104,WH),("back out.",112,YE)), c(738,780,190,("One shot. All code.",98,WH),("@jeffs_builds_",54,YE))]

@@ -1,0 +1,3 @@
+WH, YE = (255,255,255,255), (255,210,63,255)
+def c(a, b, y, *lines, st=4): return dict(a=a, b=b, y=y, stagger=st, lines=list(lines), shade=.38)
+CUES = [c(-40,78,190,("A desert rally,",112,WH),("built in code.",124,YE)), c(88,162,190,("The dunes",120,WH),("one ground formula",56,YE)), c(171,250,190,("The car",124,WH),("rides that same ground",56,YE)), c(261,354,190,("The jump",120,WH),("just gravity, frame by frame",56,YE)), c(366,444,190,("The dust",120,WH),("132 puffs, used again and again",54,YE)), c(456,540,190,("The track",120,WH),("two sine waves, added up",56,YE)), c(551,634,190,("One more jump.",112,WH)), c(706,780,190,("Where next?",124,WH),("@jeffs_builds_",54,YE))]

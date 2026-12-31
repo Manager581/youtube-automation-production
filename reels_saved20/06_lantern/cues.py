@@ -1,0 +1,3 @@
+WH, YE = (255,255,255,255), (255,210,63,255)
+def c(a, b, y, *lines, st=4): return dict(a=a, b=b, y=y, stagger=st, lines=list(lines), shade=.3)
+CUES = [c(-40,86,180,("\"Blender can't",104,WH),("look real.\"",112,YE)), c(94,186,180,("1. Shapes",124,WH),("just grey clay",56,YE)), c(194,286,180,("2. Materials",118,WH),("brass, bark, frost",56,YE)), c(294,386,180,("3. Light",124,WH),("a flame and moonlight",56,YE)), c(394,486,180,("4. Snow",124,WH),("it lands on everything",56,YE)), c(494,586,180,("5. Lens blur",118,WH),("the forest melts",56,YE)), c(594,680,180,("6. Film grain",118,WH),("and dark corners",56,YE)), c(690,780,180,("Can it now?",120,YE),("@jeffs_builds_",54,WH))]

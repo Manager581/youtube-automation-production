@@ -1,0 +1,3 @@
+WH, YE = (255,255,255,255), (255,210,63,255)
+def c(a, b, y, *lines, st=4): return dict(a=a, b=b, y=y, stagger=st, lines=list(lines), shade=.4)
+CUES = [c(-40,72,190,("You asked Claude for",84,WH),("a space shooter.",124,YE)), c(82,168,190,("Wave 1",128,WH),("8 rocks, 100 points each",56,YE)), c(176,264,190,("One list runs it",112,WH),("flying, firing and scoring",56,YE)), c(280,360,190,("Wave 2",128,WH),("now they shoot back",56,YE)), c(368,444,190,("Every blast",112,WH),("lights up the ship",56,YE)), c(454,530,190,("Boss.",150,YE)), c(544,634,190,("8 hits to win",112,WH)), c(668,708,190,("Boom.",150,YE)), c(716,780,190,("Part 2?",140,WH),("@jeffs_builds_",54,YE))]
