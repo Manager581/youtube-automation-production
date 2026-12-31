@@ -1,0 +1,11 @@
+{
+ "prototype": true,
+ "clips": [
+  {
+   "shot": "N12",
+   "seed": "stills/N12.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero"
+  }
+ ]
+}

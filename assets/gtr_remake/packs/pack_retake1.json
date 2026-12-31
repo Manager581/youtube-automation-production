@@ -1,0 +1,13 @@
+{
+ "clips": [
+  {
+   "shot": "N04B",
+   "seed": "stills/N04B.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "slow steady push in toward the grille, very low over the ice"
+  }
+ ],
+ "retake_of": "N04",
+ "reason": "first geyser came out as a smooth milk-like leaf shape; the reference is a spiky blast of fine ice"
+}

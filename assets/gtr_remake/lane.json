@@ -1,0 +1,26 @@
+{
+ "lane": "gtr_remake",
+ "subject": "Nissan Skyline GT-R R34 V-Spec II, Bayside Blue, plate R34 GTR",
+ "reference": "https://www.instagram.com/p/DeaZL1lo3La/",
+ "spec": {
+  "frames": 868,
+  "fps": 30,
+  "w": 1080,
+  "h": 1920
+ },
+ "prototypes_required": [
+  "hero_i2v"
+ ],
+ "budget": {
+  "stills": 26,
+  "clips": 26,
+  "retakes": 10,
+  "extra_credits": 0
+ },
+ "owner_words": [
+  "R34, Bayside Blue (Recommended)",
+  "you need to figure out the highest quality version that's physically, humanly possible to make this look exactly like what they did.",
+  "in terms of the realism and the editing style in the song, the same.",
+  "Yes, run it all (Recommended)"
+ ]
+}

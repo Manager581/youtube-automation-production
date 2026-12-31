@@ -1,0 +1,186 @@
+{
+ "clips": [
+  {
+   "shot": "N06",
+   "seed": "stills/N06.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "slow steady push in toward the grille, very low over the ice"
+  },
+  {
+   "shot": "N13",
+   "seed": "stills/N13.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the camera creeps slowly forward toward the rear of the car"
+  },
+  {
+   "shot": "N07",
+   "seed": "stills/N07.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "very slow push in on the plate"
+  },
+  {
+   "shot": "N08",
+   "seed": "stills/N08.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the camera slides slowly to the right along the nose of the car, past the GT-R badge toward the glowing headli"
+  },
+  {
+   "shot": "N09",
+   "seed": "stills/N09.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "low camera creeps toward the front wheel"
+  },
+  {
+   "shot": "N10",
+   "seed": "stills/N10.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "white exhaust steam puffs in strong bursts from under the rear bumper and rolls over the ice, the round tailli"
+  },
+  {
+   "shot": "N11",
+   "seed": "stills/N11.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "slow slide along the bodywork toward the round taillights"
+  },
+  {
+   "shot": "N22",
+   "seed": "stills/N22.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the camera glides slowly sideways to the right at a constant height"
+  },
+  {
+   "shot": "N24",
+   "seed": "stills/N24.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the camera rises slowly and drifts a little to the left"
+  },
+  {
+   "shot": "N21",
+   "seed": "stills/N21.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "seen from above, the camera sinks slowly toward the car and turns a few degrees clockwise"
+  },
+  {
+   "shot": "N23",
+   "seed": "stills/N23.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "slow push in toward the glowing headlight"
+  },
+  {
+   "shot": "N19",
+   "seed": "stills/N19.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "low camera drifts slowly to the left past the front wheel"
+  },
+  {
+   "shot": "N15",
+   "seed": "stills/N15.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the engine runs fast: the crankshaft spins, the counterweights whirl, the pistons pump up and down one after a"
+  },
+  {
+   "shot": "N02",
+   "seed": "stills/N02.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "white cracks race across the ice shell that covers the car"
+  },
+  {
+   "shot": "N04",
+   "seed": "stills/N04.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "for a moment the lake is still"
+  },
+  {
+   "shot": "N05",
+   "seed": "stills/N05.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the ice car hangs in the air and turns very slowly a few degrees while its glowing edges shimmer"
+  },
+  {
+   "shot": "N16",
+   "seed": "stills/N06.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "clear ice and white frost grow very fast from the outer edges across the whole front of the car, over the head"
+  },
+  {
+   "shot": "N17",
+   "seed": "stills/N17.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "ice chunks fly in from all directions and lock together, building the two broken arcs into a complete round wh"
+  },
+  {
+   "shot": "N18",
+   "seed": "stills/N18.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the clear ice wheel moves back and locks onto the hub with a small burst of frost"
+  },
+  {
+   "shot": "D01",
+   "seed": "stills/D01.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "real handheld phone video: tiny natural hand sway, no zoom"
+  },
+  {
+   "shot": "D03",
+   "seed": "stills/D03.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "real handheld phone video: tiny natural hand sway, no zoom"
+  },
+  {
+   "shot": "H01",
+   "seed": "stills/H01.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the hands hold the phone steady with tiny natural movement"
+  },
+  {
+   "shot": "H02",
+   "seed": "stills/H02.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the open pinch closes: thumb and index finger snap together as if grabbing the edge of a card, then the whole "
+  },
+  {
+   "shot": "H03",
+   "seed": "stills/H03.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the hand holds the phone upright with small natural movement"
+  },
+  {
+   "shot": "K02",
+   "seed": "stills/K02.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the raised right index finger taps an invisible screen three times with a short pause between the taps: the fi"
+  },
+  {
+   "shot": "K03",
+   "seed": "stills/K03.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "both hands type quickly on an invisible keyboard: single fingers press down and lift one after another, left a"
+  }
+ ]
+}
