@@ -1,0 +1,142 @@
+{
+ "checked": "2026-12-31, read back from each app's own list",
+ "tiktok": {
+  "account": "bingbingbong_1738",
+  "visibility": "Only me",
+  "scheduled": false,
+  "note": "TikTok does not schedule private videos"
+ },
+ "youtube": {
+  "channel": "Jeff Lawrence @jefflawrence5844",
+  "visibility": "Private",
+  "scheduled": false,
+  "made_for_kids": false
+ },
+ "instagram": {
+  "account": "jeffs_builds_",
+  "visibility": "public when each posts",
+  "timezone": "America/Toronto (EST)"
+ },
+ "reels": [
+  {
+   "n": 1,
+   "reel": "01_speedboat",
+   "youtube_title": "This boat never speeds up",
+   "instagram_time": "2026-12-31 12:30"
+  },
+  {
+   "n": 2,
+   "reel": "02_heavyhit",
+   "youtube_title": "How to make a hit feel heavy",
+   "instagram_time": "2026-12-31 15:30"
+  },
+  {
+   "n": 3,
+   "reel": "03_blocks",
+   "youtube_title": "How small is this video's code?",
+   "instagram_time": "2026-12-31 18:30"
+  },
+  {
+   "n": 4,
+   "reel": "04_boatgame",
+   "youtube_title": "A boat game in 7 layers",
+   "instagram_time": "2026-12-31 21:30"
+  },
+  {
+   "n": 5,
+   "reel": "05_robotfight",
+   "youtube_title": "Two robots fight, built in 5 stages",
+   "instagram_time": "2027-01-01 00:30"
+  },
+  {
+   "n": 6,
+   "reel": "06_lantern",
+   "youtube_title": "\"Blender can't look real\"",
+   "instagram_time": "2027-01-01 03:30"
+  },
+  {
+   "n": 7,
+   "reel": "07_watch",
+   "youtube_title": "What's inside a watch?",
+   "instagram_time": "2027-01-01 06:30"
+  },
+  {
+   "n": 8,
+   "reel": "08_lighthouse",
+   "youtube_title": "One lighthouse, 8 steps of light",
+   "instagram_time": "2027-01-01 09:30"
+  },
+  {
+   "n": 9,
+   "reel": "09_samurai",
+   "youtube_title": "You asked AI for a samurai game",
+   "instagram_time": "2027-01-01 12:30"
+  },
+  {
+   "n": 10,
+   "reel": "10_neoncity",
+   "youtube_title": "A neon city switches on",
+   "instagram_time": "2027-01-01 15:30"
+  },
+  {
+   "n": 11,
+   "reel": "11_spaceshooter",
+   "youtube_title": "You asked Claude for a space shooter",
+   "instagram_time": "2027-01-01 18:30"
+  },
+  {
+   "n": 12,
+   "reel": "12_rally",
+   "youtube_title": "A desert rally, made with code",
+   "instagram_time": "2027-01-01 21:30"
+  },
+  {
+   "n": 13,
+   "reel": "13_fox",
+   "youtube_title": "One fox, 10 animation styles",
+   "instagram_time": "2027-01-02 00:30"
+  },
+  {
+   "n": 14,
+   "reel": "14_keyhole",
+   "youtube_title": "Through a keyhole, into a clock",
+   "instagram_time": "2027-01-02 03:30"
+  },
+  {
+   "n": 15,
+   "reel": "15_lines",
+   "youtube_title": "Same scene in 10, 100 and 1,000 lines",
+   "instagram_time": "2027-01-02 06:30"
+  },
+  {
+   "n": 16,
+   "reel": "16_fps",
+   "youtube_title": "Same street, 2.5x faster",
+   "instagram_time": "2027-01-02 09:30"
+  },
+  {
+   "n": 17,
+   "reel": "17_papercastle",
+   "youtube_title": "A paper castle pops out of a book",
+   "instagram_time": "2027-01-02 12:30"
+  },
+  {
+   "n": 18,
+   "reel": "18_robot",
+   "youtube_title": "A robot wakes up",
+   "instagram_time": "2027-01-02 15:30"
+  },
+  {
+   "n": 19,
+   "reel": "19_storytelling",
+   "youtube_title": "Storytelling in 4 steps",
+   "instagram_time": "2027-01-02 18:30"
+  },
+  {
+   "n": 20,
+   "reel": "20_hammer_feather",
+   "youtube_title": "Hammer or feather: which lands first?",
+   "instagram_time": "2027-01-02 21:30"
+  }
+ ]
+}

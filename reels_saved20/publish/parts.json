@@ -1,0 +1,142 @@
+[
+ {
+  "n": 1,
+  "bytes": 28288243,
+  "parts": 3,
+  "sha": "4c2861e9b5122576dbb7f9c8b6d0bbd4165591c62a86710f66ca46aa68e51dc6",
+  "how": "copy, SSIM 0.987955"
+ },
+ {
+  "n": 2,
+  "bytes": 26625346,
+  "parts": 3,
+  "sha": "fb948eab577acff07b7da43d510884d90f6182d72d0e91dedadcc380e022a18f",
+  "how": "copy, SSIM 0.996889"
+ },
+ {
+  "n": 3,
+  "bytes": 23982557,
+  "parts": 3,
+  "sha": "2bfbc7f090813ff1ce792765e80eb40729f979a0290b0b04d42c402549492e84",
+  "how": "original"
+ },
+ {
+  "n": 4,
+  "bytes": 32643796,
+  "parts": 4,
+  "sha": "d08ee3fc5d90b0562d3fecfae48471c6a7273ff8b33d741a0ae47cc726423f55",
+  "how": "copy, SSIM 0.991485"
+ },
+ {
+  "n": 5,
+  "bytes": 28533669,
+  "parts": 3,
+  "sha": "c1091127065d14b0b60cb33df94038035ce5a6f3807b0d3fb2d740f200fdab58",
+  "how": "copy, SSIM 0.996554"
+ },
+ {
+  "n": 6,
+  "bytes": 25523905,
+  "parts": 3,
+  "sha": "cd42b72a118b98b5bc746641e99c45a477b657111abef75a7fdb1a9e28dd1f92",
+  "how": "copy, SSIM 0.930768"
+ },
+ {
+  "n": 7,
+  "bytes": 27324274,
+  "parts": 3,
+  "sha": "f44d24fcb7fbec1eb5186fc43a7b4267139534783b4a0740ffcb4117cb8ec20e",
+  "how": "copy, SSIM 0.995304"
+ },
+ {
+  "n": 8,
+  "bytes": 31628449,
+  "parts": 4,
+  "sha": "dfcf08e855680a976d337e9c28db23db095be5d2a34640d36d95b7757b313230",
+  "how": "copy, SSIM 0.988887"
+ },
+ {
+  "n": 9,
+  "bytes": 21553139,
+  "parts": 3,
+  "sha": "bc4b6cab099a41e1cfa70e60fba42492944214b7a1c3d6777038252d7839ffdb",
+  "how": "copy, SSIM 0.987318"
+ },
+ {
+  "n": 10,
+  "bytes": 28013326,
+  "parts": 3,
+  "sha": "bb0400b40fcd9815e54f10b354554dfb337409f74d8b176e15647278f4173d0b",
+  "how": "copy, SSIM 0.977530"
+ },
+ {
+  "n": 11,
+  "bytes": 28176175,
+  "parts": 3,
+  "sha": "21a965db3ef256976b00c004323b85545851984a6a905e5c9ba0094c810efa15",
+  "how": "copy, SSIM 0.992787"
+ },
+ {
+  "n": 12,
+  "bytes": 28208757,
+  "parts": 3,
+  "sha": "a1bae295e1b9e13824b7a3d742967ad607c3cc5c4a5c15d7dd0d18829a3eef42",
+  "how": "copy, SSIM 0.994517"
+ },
+ {
+  "n": 13,
+  "bytes": 25889101,
+  "parts": 3,
+  "sha": "d69f8041b231c7bb9b7c847753daf123e22d1cb01b09d8a95ad03931a51bb930",
+  "how": "copy, SSIM 0.996670"
+ },
+ {
+  "n": 14,
+  "bytes": 28079724,
+  "parts": 3,
+  "sha": "aea29705d07b303f8bd2b2e2b3c595ac42b8b8b9c30332e2c06e447e08b2b67d",
+  "how": "copy, SSIM 0.995869"
+ },
+ {
+  "n": 15,
+  "bytes": 28775240,
+  "parts": 3,
+  "sha": "0fa6627f8282647208154192dd2a093ccc5b997710144ac4eb014fb616478870",
+  "how": "copy, SSIM 0.996154"
+ },
+ {
+  "n": 16,
+  "bytes": 27701707,
+  "parts": 3,
+  "sha": "f51c8bde7b279c85b1c9833addcf80f6fb3a25302a5c3a5fefb3ee727ad19064",
+  "how": "copy, SSIM 0.986899"
+ },
+ {
+  "n": 17,
+  "bytes": 20024340,
+  "parts": 2,
+  "sha": "424efde9224d096acda722dd6e057bf9bc186669c8948b05f9c6996bb5b55537",
+  "how": "original"
+ },
+ {
+  "n": 18,
+  "bytes": 23583739,
+  "parts": 3,
+  "sha": "d0058383ae0f205ba38f33ac87593b90fc3db72369157083ef83243e80b67243",
+  "how": "original"
+ },
+ {
+  "n": 19,
+  "bytes": 15203862,
+  "parts": 2,
+  "sha": "1a0ebff4ed250ec836610c08fabc180fc1b00374bc3e617877060f021f0abbee",
+  "how": "original"
+ },
+ {
+  "n": 20,
+  "bytes": 19872906,
+  "parts": 2,
+  "sha": "8d44a04f81d31ab6bc929e3ea123ff7a702f2fe920af801718db8685ccfa9ae5",
+  "how": "original"
+ }
+]
