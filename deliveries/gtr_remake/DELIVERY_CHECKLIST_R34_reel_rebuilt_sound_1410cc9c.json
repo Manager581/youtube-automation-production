@@ -1,0 +1,13 @@
+{
+ "render": "output/gtr_remake/R34_reel_rebuilt_sound.mp4",
+ "sha256": "1410cc9c4481bb851e47c7d6fc26bc96476d7637f596f8a30ea084097120ad22",
+ "delivered_as": "deliveries/gtr_remake/R34_reel_rebuilt_sound_1410cc9c.mp4",
+ "caption": "R34 Skyline GT-R reel, Bayside Blue: silent cut for Instagram's Use audio, and the version with our own sound",
+ "evidence": {
+  "render_sha": "1410cc9c4481bb851e47c7d6fc26bc96476d7637f596f8a30ea084097120ad22",
+  "watch": "output/gtr_remake/R34_reel_rebuilt_sound_watch.json",
+  "watch_notes": "output/gtr_remake/WATCH_NOTES_R34_reel_rebuilt_sound.md",
+  "gates": "output/gtr_remake/gates_R34_reel_rebuilt_sound.json",
+  "listen": "output/gtr_remake/R34_reel_rebuilt_sound_listen.json"
+ }
+}

@@ -27,7 +27,7 @@ The original (Instagram DeaZL1lo3La) is kept locally at `output/gtr_remake/refer
 | measure the original again | `../sound_targets.py ref.wav` |
 | new voice takes (syllables must then be picked again) | `../voice_takes.py` |
 
-What the rejected first version taught (owner, 2026-12-31):
+What the rejected first version taught (owner, 2026-12-31; the rebuild was approved the same day, "Sounds good"):
 - Tones made in numpy sound cheap even when every number fits. Use studio recordings, the clips' own sound, a real or cloned voice.
 - Loudness, the delivery checks and two likeness scores all liked the rejected version. What told them apart: hiss against steady tone, spots that stick out, the rhythm of the deep end.
 - What sounds like growling engines before the drop is a deep voice; the first half is a rough voice over a gritty record, not a clean beat.
