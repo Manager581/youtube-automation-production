@@ -54,7 +54,7 @@ for i in range(60):
     q = 1 if i % 2 else -1; y = -28+i*7.5; cyl(.07,6.4,POLE,loc=(q*6.0,y,3.2),seg=12); box((1.5,.10,.10),POLE,loc=(q*5.3,y,6.4)); box((.6,.24,.07),HEAD,loc=(q*4.7,y,6.33)); l = link(bpy.data.objects.new("lamp", bpy.data.lights.new("lamp","POINT"))); l.location = (q*4.6,y,6.1); l.data.energy = 520; l.data.color = lin("#FFC27A" if i % 3 else "#FF7AB8")[:3]; l.data.shadow_soft_size = .12; LAMPS.append((l,y))
 moon = link(bpy.data.objects.new("moon", bpy.data.lights.new("moon","SUN"))); moon.data.energy = .8; moon.data.color = (.55,.62,1); moon.rotation_euler = (.6,.45,0)
 camy = lambda f: hy[min(max(f,0),END)]
-shot("chase",0,END,lambda u,f:((.9*math.sin(f*.017)+1.2,camy(f)-9.6,3.35+.5*math.sin(f*.023)),(float(hx[min(max(f,0),END)])*.55,camy(f)+7,1.1),1.2*math.sin(f*.03),27))
+shot("chase",0,END,lambda u,f:((.9*math.sin(f*.017)+1.2,camy(f)-9.6,3.35+.5*math.sin(f*.023)),(float(hx[min(max(f,0),END)])*.55,camy(f)+7,-.45),1.2*math.sin(f*.03),27))
 def stage(f): return 0 if f < 40 else 5 if f < S0 else min(5,(f-S0)//SEG)
 def setup(k, f):
     """k = how many fixes are applied (0-5). Every fix is a real scene change"""

@@ -20,11 +20,11 @@ def sprite(word, sz, col, st):
         d.text((pad, pad+5), word, font=f, fill=(0,0,0,215)); im = im.filter(ImageFilter.GaussianBlur(11)); g = Image.new("RGBA", im.size, (0,0,0,0)); ImageDraw.Draw(g).text((pad, pad), word, font=f, fill=col, stroke_width=max(1, sz//60), stroke_fill=(0,0,0,70))
         _s[k] = (Image.alpha_composite(im, g), w, pad)
     return _s[k]
-def fit(cue):
+def fit(cue, quiet=False):
     """shrink any line that would leave the 60 px side margins"""
     for i, (t, sz, col) in enumerate(cue["lines"]):
         w = font(sz).getlength(t)
-        if w > W-120: new = int(sz*(W-120)/w); cue["lines"][i] = (t, new, col); print(f"caption shrunk {sz}->{new}: {t}")
+        if w > W-120: new = int(sz*(W-120)/w); cue["lines"][i] = (t, new, col); (None if quiet else print(f"caption shrunk {sz}->{new}: {t}"))
 def shade(im, y, h, k):
     """soft dark band behind a caption that sits on a busy picture"""
     key = ("shade", y, h)

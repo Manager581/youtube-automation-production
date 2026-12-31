@@ -26,7 +26,7 @@ play = fill(play, 5)
 q = []   # question mark: each pixel is a 2x2x3 clump
 for cx, cz in cells("?"): q += [((cx-2)*2*G+(a-.5)*G, .4+d*G, (cz*2+b)*G+S/2, 0) for a in (0,1) for b in (0,1) for d in (0,1,2)]
 ques = fill(q, 6, r1=7.8)
-STATES = [(None, cube, 0, 26, 34), (cube, burst, 96, 6, 34), (burst, wall, 176, 40, 34), (wall, code, 280, 34, 38), (code, play, 412, 34, 38), (play, ques, 548, 30, 38)]
+STATES = [(None, cube, -20, 26, 34), (cube, burst, 96, 6, 34), (burst, wall, 176, 40, 34), (wall, code, 280, 34, 38), (code, play, 412, 34, 38), (play, ques, 548, 30, 38)]
 F = np.arange(-1, END+1); X = np.zeros((N_, len(F), 7)); X[..., 3] = 1
 def quat(ax, an): return np.concatenate([np.cos(an/2)[..., None], ax*np.sin(an/2)[..., None]], -1)
 prev = None
@@ -43,6 +43,8 @@ for k, (A, Bp, t0, spread, dur) in enumerate(STATES):
     P = prev[:,None,:3]*(1-e[...,None])+Bp[:,None,:3]*e[...,None]; P[...,2] += hop; yaw = prev[:,None,3]*(1-e)+Bp[:,None,3]*e; spin = quat(ax[:,None,:], 2*np.pi*turns[:,None]*e); yq = quat(np.array([0,0,1.])[None,None], yaw)
     a, b = yq, spin; Q = np.stack([a[...,0]*b[...,0]-(a[...,1:]*b[...,1:]).sum(-1), *[a[...,0]*b[...,i]+a[...,i]*b[...,0]+a[...,1+i%3]*b[...,1+(i+1)%3]-a[...,1+(i+1)%3]*b[...,1+i%3] for i in (1,2,3)]], -1)
     act = (F >= t0) if k else np.ones(len(F), bool); X[:, act, :3] = P[:, act]; X[:, act, 3:] = Q[:, act]; prev = Bp
+BEAT = 60/128*30; bt = (F-96)/BEAT; idle = np.clip((F-606)/14, 0, 1)   # the ending dances on the music's beat (first beat at 3.2 s = frame 96)
+mark = (np.abs(prev[:,0]) < 1.3) & (prev[:,1] < 1.2); ph = bt[None]-prev[:,2][:,None]*.22; X[..., 2] += np.where(mark, .16, .05)[:,None]*idle[None]*np.abs(np.sin(np.pi*(ph+np.where(mark, 0, rs.uniform(0, 1, N_))[:,None])))**1.5
 def curves(objs, data):   # one action, one slot per block, keys written in bulk
     ac = bpy.data.actions.new("blocks"); st = ac.layers.new("L").strips.new(type="KEYFRAME")
     for o, d in zip(objs, data):
@@ -55,10 +57,11 @@ for i in range(N_-1): o = bpy.data.objects.new(f"b{i}", base.data); sc.collectio
 for o in obs: o.rotation_mode = "QUATERNION"
 t_ = time.time(); curves(obs, X); print(f'STAGE curves {time.time()-t_:.1f}s', flush=True)
 # the one yellow block: hidden inside the stack, revealed by the burst
-Y = box((S*1.02,)*3, YEL, bevel=.018); KEY = [(-1,(0,-1.2,9)),(18,(0,-1.2,9)),(40,(0,-1.35,.102)),(176,(0,-1.35,.102)),(280,(0,-1.35,.102)),(300,(0,-1.35,1.0)),(330,(1.42,-.1,.102)),(412,(1.42,-.1,.102)),(440,(0,-.9,2.3)),(470,(0,-.75,1.75)),(545,(0,-.75,1.75)),(590,(0,-.8,.3)),(689,(0,-.8,.3))]
+Y = box((S*1.02,)*3, YEL, bevel=.018); KEY = [(-1,(0,-1.2,9)),(1,(0,-1.2,9)),(22,(0,-1.35,.102)),(176,(0,-1.35,.102)),(280,(0,-1.35,.102)),(300,(0,-1.35,1.0)),(330,(1.42,-.1,.102)),(412,(1.42,-.1,.102)),(440,(0,-.9,2.3)),(470,(0,-.75,1.75)),(545,(0,-.75,1.75)),(590,(0,-.8,.3)),(689,(0,-.8,.3))]
 for f in range(-1, END+1):
     i = max(j for j, k in enumerate(KEY) if k[0] <= f); a = KEY[i]; b = KEY[min(i+1, len(KEY)-1)]; u = ease((f-a[0])/max(1, b[0]-a[0])) if a is not b else 0; Y.location = Vector(a[1]).lerp(Vector(b[1]), u)
     if 96 < f < 132: Y.location.z += .55*math.sin(math.pi*(f-96)/36)
+    if f > 592: Y.location.z += .42*min(1,(f-592)/10)*abs(math.sin(math.pi*(f-96)/BEAT))
     Y.rotation_euler = (0, 0, .5+f*.02*(1 if f > 440 else .3)); Y.keyframe_insert("location", frame=f); Y.keyframe_insert("rotation_euler", frame=f)
 m, N, p, o = material("stage"); p.inputs["Base Color"].default_value = lin("#4A3AD8"); p.inputs["Roughness"].default_value = .55
 def cyc(bm):   # curved studio backdrop

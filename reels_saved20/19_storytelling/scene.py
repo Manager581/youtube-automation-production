@@ -65,7 +65,7 @@ sun = link(bpy.data.objects.new("sun", bpy.data.lights.new("sun","SUN"))); sun.d
 # ---- cameras ----
 YS = smooth(Y, 21); a_ = lambda arr, f: float(arr[min(max(f,0),END)])
 shot("hook",0,WANT,lambda u,f:((.2,-7.4+1.5*ease(u),5.9-.5*u),(.1,5.6,.35),0,28))
-def want(u, f): return (3.9-.7*u,8.6-.5*u,1.75),(.75-.1*u,4.35,1.42),0,31
+def want(u, f): return (3.9-.7*u,8.6-.5*u,1.75),(.80-.1*u,4.45,1.42),0,24.5
 shot("want",WANT,PROB,want,2.0)
 def prob(u, f): k = ease((f-244)/34); y = a_(YS,f); return (lerp(6.4,1.3,k),lerp(y-1.0,4.9-.3*u,k),lerp(1.9,3.5,k)),(lerp(.2,-.55,k),lerp(y+.9,14.2,k),lerp(1.0,.55,k)),0,lerp(29,27,k)
 shot("prob",PROB,CHOI,prob)

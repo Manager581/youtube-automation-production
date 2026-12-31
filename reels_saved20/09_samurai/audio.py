@@ -1,5 +1,5 @@
 import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D+"/../kit", D]
-from beat import *; from run import *
+from beat import *; from run import *; END = SHOW   # the finished reel stops here, before the walk drags
 T = END/30; n = int(T*SR); t = np.arange(n)/SR; mus = np.zeros(n); fx = np.zeros(n); fr = lambda k: k/30
 def taiko(f=70, d=1.1): x = tt(d); return (np.sin(2*np.pi*(f*x+2.2*(1-np.exp(-x*26))))*np.exp(-x*4.6)+.5*bp(rng.standard_normal(len(x)), 120, 900)*np.exp(-x*26))*np.minimum(x/.002,1)
 def rim(): x = tt(.12); return (np.sin(2*np.pi*860*x)+.5*np.sin(2*np.pi*1420*x))*np.exp(-x*48)

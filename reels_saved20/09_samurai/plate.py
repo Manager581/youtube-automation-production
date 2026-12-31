@@ -1,5 +1,5 @@
 import os, sys; D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-from PIL import Image, ImageOps; from hud import Hud; from run import *
+from PIL import Image, ImageOps; from hud import Hud; from run import *; END = SHOW   # the finished reel stops here, before the walk drags
 N = END; WH, RD, GD = (255,255,255,255), (232,52,44,255), (255,210,63,255); FLASH = set(range(26,30)) | set(range(CUT,CUT+4))
 PR = [(30,"PARRY"),(58,"BLOCK"),(88,"DODGE")]
 def plate(reel, f):
