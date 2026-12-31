@@ -1,0 +1,17 @@
+{
+ "reference": "https://www.instagram.com/p/DeaZL1lo3La/ (local copy, never in the repo)",
+ "t0": 0.0,
+ "t1": 28.93,
+ "band": 0.35,
+ "measured": {
+  "hard_cuts": 10,
+  "transitions": 59,
+  "transitions_first12s": 7,
+  "longest_gap_s": 8.7,
+  "onsets_per_min": 234.4,
+  "cut_on_onset_rate": 0.9,
+  "integrated_lufs": -14.1,
+  "lra_lu": 8.3,
+  "max_dip_lu": 5.1
+ }
+}

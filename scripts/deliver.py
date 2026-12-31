@@ -7,10 +7,20 @@
   4. <stem>_listen.json: a listening verdict (model or owner) bound to this render's sha — UNHEARD is NOT a delivery state;
   5. every clip and line in the render carries a setting_hash with a PASS prototype record, and every batch-generated item has an owner-go record.
 On PASS: copies to deliveries/<lane>/<stem>_<sha8>.mp4 + DELIVERY_CHECKLIST_<stem>_<sha8>.json (the send guard hook only lets that path out).
+--silent-twin Y.mp4: the same picture without sound (for a platform's own "use this audio"). It leaves with X, never alone, and only if its
+video stream is bit for bit the one in X and its sound is digital silence.
 Usage: deliver.py --render X.mp4 --lane lane.json --caption "..."   |   --selftest X.mp4 --lane lane.json (must REFUSE with reasons, never crash)"""
-import argparse, glob, hashlib, json, os, re, sys, shutil
+import argparse, glob, hashlib, json, os, re, subprocess, sys, shutil
 def sha(p):
     h = hashlib.sha256(); h.update(open(p, "rb").read()); return h.hexdigest()
+def picture(p): r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-map", "0:v", "-c", "copy", "-f", "md5", "-"], capture_output=True, text=True); return r.stdout.strip() if r.returncode == 0 else None
+def twin_fails(render, twin):
+    """why a silent copy may not leave with its render ([] = it may)"""
+    if not os.path.exists(twin): return [f"silent twin missing: {twin}"]
+    a, b = picture(render), picture(twin); out = [] if a and a == b else ["the silent twin's picture is not the render's, bit for bit"]
+    v = subprocess.run(["ffmpeg", "-hide_banner", "-i", twin, "-vn", "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr; m = re.search(r"max_volume:\s*(-?[0-9.]+|-inf) dB", v)
+    if "Audio:" in v and not (m and float(m.group(1)) <= -80): out.append(f"the silent twin is not silent (peak {m.group(1) if m else 'unmeasurable'} dB)")
+    return out
 def check(a):
     lane = json.load(open(a.lane)); name = lane["lane"]; stem = os.path.splitext(os.path.basename(a.render))[0]; d = os.path.dirname(a.render) or "."; s = sha(a.render); fails = []; ev = {"render_sha": s}
     # 1 watch JSON + sha binding
@@ -80,7 +90,7 @@ def check(a):
         if J.get("verdict") != "PASS": fails.append(f"listen verdict is {J.get('verdict')}")
         if J.get("by") not in ("model", "owner"): fails.append("listen record must say who listened (model|owner)")
     # 5 prototypes + spend, bound through the render report / mix
-    R = a.render.replace(".mp4", "_report.json"); led = json.load(open(a.ledger)) if a.ledger and os.path.exists(a.ledger) else None
+    R = a.render.replace(".mp4", "_report.json"); a.ledger = a.ledger or lane.get("ledger", "assets/shrinking_planet/CLIP_LEDGER.json"); led = json.load(open(a.ledger)) if a.ledger and os.path.exists(a.ledger) else None
     if not os.path.exists(R): fails.append("render report missing (render_edit_spec writes it): cannot bind clips to settings")
     elif led:
         rows = {v.get("sha"): (k, v) for k, v in led.get("clips", {}).items()}; nosetting = []; nogo = []
@@ -96,14 +106,18 @@ def check(a):
     else: fails.append("no --ledger given: cannot verify prototype/spend binding for the clips")
     return fails, ev, s, name, stem
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--render"); ap.add_argument("--lane", required=True); ap.add_argument("--caption", default=""); ap.add_argument("--ledger", default="assets/shrinking_planet/CLIP_LEDGER.json"); ap.add_argument("--selftest")
+    ap = argparse.ArgumentParser(); ap.add_argument("--render"); ap.add_argument("--lane", required=True); ap.add_argument("--caption", default=""); ap.add_argument("--ledger", help="default: lane.json's ledger, else the Shrinking Planet one"); ap.add_argument("--silent-twin"); ap.add_argument("--selftest")
     a = ap.parse_args()
     if a.selftest:
-        a.render = a.selftest; fails, ev, s, name, stem = check(a)
+        a.render = a.selftest; fails, ev, s, name, stem = check(a); fails += twin_fails(a.render, a.silent_twin) if a.silent_twin else []
         print(f"deliver.py SELFTEST on {os.path.basename(a.render)}: {'REFUSED (correct)' if fails else 'WOULD DELIVER'} with {len(fails)} reasons:"); [print("   -", f) for f in fails]; return 0 if fails else 1
-    fails, ev, s, name, stem = check(a)
+    fails, ev, s, name, stem = check(a); fails += twin_fails(a.render, a.silent_twin) if a.silent_twin else []
     if fails: print("deliver.py REFUSED:\n  " + "\n  ".join(fails)); return 1
     out = os.path.join("deliveries", name); os.makedirs(out, exist_ok=True); dst = os.path.join(out, f"{stem}_{s[:8]}.mp4"); shutil.copy(a.render, dst)
     ck = {"render": a.render, "sha256": s, "delivered_as": dst, "caption": a.caption, "evidence": ev}
-    json.dump(ck, open(os.path.join(out, f"DELIVERY_CHECKLIST_{stem}_{s[:8]}.json"), "w"), indent=1); print("DELIVERABLE:", dst); print(json.dumps(ck, indent=1)); return 0
+    json.dump(ck, open(os.path.join(out, f"DELIVERY_CHECKLIST_{stem}_{s[:8]}.json"), "w"), indent=1); print("DELIVERABLE:", dst); print(json.dumps(ck, indent=1))
+    if a.silent_twin:
+        t = sha(a.silent_twin); ts = os.path.splitext(os.path.basename(a.silent_twin))[0]; td = os.path.join(out, f"{ts}_{t[:8]}.mp4"); shutil.copy(a.silent_twin, td)
+        json.dump({"render": a.silent_twin, "sha256": t, "delivered_as": td, "caption": a.caption, "silent_twin_of": {"delivered_as": dst, "sha256": s, "picture": picture(a.render)}, "evidence": ev}, open(os.path.join(out, f"DELIVERY_CHECKLIST_{ts}_{t[:8]}.json"), "w"), indent=1); print("DELIVERABLE (silent, same picture):", td)
+    return 0
 if __name__ == "__main__": sys.exit(main())

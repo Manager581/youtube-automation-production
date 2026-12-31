@@ -12,7 +12,13 @@ lines included), foley_cover (foley stem level per slot), text_min_px + text_ani
 hook), card_cadence (scene changes inside the card window), music_hole_s (non-VO stem level), text_hits (sfx stem onsets at each
 measured text appearance), look_outliers (MAD within set, look_event segments excluded) + sharpness, density (transitions per
 10 s bucket vs the reference buckets), cut_on_word (cuts vs whisper word onsets on the VO stem), speaker_change_cut (spec+manifest),
-music_arc (section automation has >=3 levels on the raw music stem). Writes JSON with sha256 of every input + 4 fps strips."""
+music_arc (section automation has >=3 levels on the raw music stem). Writes JSON with sha256 of every input + 4 fps strips.
+VIDEOS WITHOUT A NARRATOR (2026-12-31, owner: "i don't have a delivery check for a voice over, thee's no voice ove in the original video"):
+  calibrate:  --calibrate --no-voice --video REF.mp4 --t1 SECONDS --note "owner's words" --out profile.json   (REFUSED if whisper hears speech in the reference)
+  gate:       --video CUT.mp4 --lane lane.json --profile profile.json     (lane.json must say "voice": "none"; the render must be free of speech too)
+  The voice, script and cast checks are reported as N/A with the reason. In their place the render is compared with its reference frame by
+  frame: length, hard cuts, change curve, brightness curve, loudness, holes in the sound. The bar for both curves is the reference against
+  itself moved by 2 frames. A lane with a narrator cannot use this: speech in the render or a lane without "voice": "none" FAILS."""
 import argparse, hashlib, json, os, re, subprocess, sys
 import numpy as np
 from scipy.fft import dctn
@@ -103,9 +109,54 @@ def words_from(stem):
 def onsets(stem):
     import librosa; y, sr = load_mono(stem); return [float(t) for t in librosa.onset.onset_detect(y=y, sr=sr, units="time", backtrack=False)], y, sr
 def buckets(times, t1, w=10.0): return [sum(1 for t in times if b <= t < b + w) for b in np.arange(0, t1, w)]
+# ---------- videos without a narrator ----------
+NARRATED = {"speech_frac": "voice track", "dead_air": "voice track", "cut_on_word_rate": "voice track", "line_off_speaker": "script", "speaker_change_cut_rate": "script", "action_on_word_rate": "script", "host_halo": "cast",
+            "foley_cover": "voice track (foley is graded against it)", "text_count": "script (text pops)", "text_hits": "script (text pops)", "camera_kinds": "narrated reference's list of moves", "look_outliers": "cast and sets"}
+def has_sound(video): return bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", video], capture_output=True, text=True).stdout.strip())
+def spoken(video):
+    """what a listener would hear as speech: whisper segments with words in them that it is more sure about than not"""
+    import whisper; r = whisper.load_model("base").transcribe(video, fp16=False, condition_on_previous_text=False)
+    return [s["text"].strip() for s in r["segments"] if s.get("no_speech_prob", 0) < 0.6 and s.get("avg_logprob", 0) > -1.0 and re.search(r"[^\W\d_]{2,}", s["text"])]
+def curves(video, fps):
+    """per frame: how much the picture changes (log) and how bright it is"""
+    fr = frames(video, fps, 54, 96).astype(np.float32); return np.log1p(np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2))), fr.mean(axis=(1, 2))
+def alike(a, b): n = min(len(a), len(b)); return round(float(np.corrcoef(a[:n], b[:n])[0, 1]), 3)
+def loudness(video):
+    t = subprocess.run(["ffmpeg", "-hide_banner", "-i", video, "-vn", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.split("Summary:")[-1]; g = lambda k: re.search(k + r":\s+(-?[0-9.]+)", t); i, r = g("I"), g("LRA"); return (float(i.group(1)), float(r.group(1))) if i and r else (None, None)
+def holes(video, lu=20):
+    """seconds of sudden near-silence in the finished sound (at least half a second, lu dB under the median)"""
+    db = frame_db(*load_mono(video), 0.1); med = float(np.median(db[db > -80])) if np.any(db > -80) else -80.0; out = run = 0
+    for x in db < med - lu: run = run + 1 if x else 0; out += 5 if run == 5 else 1 if run > 5 else 0
+    return round(out * 0.1, 1)
+def rate_of(video):
+    n, d = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", video], capture_output=True, text=True).stdout.strip().split("/"); return round(float(n) / float(d), 3)
+def same_cut(cuts, others, tol): return [round(c, 2) for c in cuts if not any(abs(c - o) <= tol for o in others)]
+def twin_profile(a):
+    if not has_sound(a.video): print("watch_gate REFUSED: --no-voice, but the reference has no sound track, so nobody can say whether there is speech in it"); return None
+    words = spoken(a.video)
+    if words: print("watch_gate REFUSED: --no-voice, but there is speech in the reference:", words[:5]); return None
+    fps = rate_of(a.video); ch, li = curves(a.video, fps); i, r = loudness(a.video)
+    return {"voice": "none", "voice_evidence": {"heard_by": "whisper base", "spoken_segments": 0}, "voice_note": a.note, "twin": {"fps": fps, "frames": len(li), "cuts": [round(c, 3) for c in scene_times(a.video, 0.30)], "change": [round(float(x), 3) for x in ch], "light": [round(float(x), 1) for x in li], "min_change_r": alike(ch[2:], ch[:-2]), "min_light_r": alike(li[2:], li[:-2]), "bar": "the reference against itself moved by 2 frames", "lufs": i, "lra": r, "holes_s": holes(a.video), "tol": {"cut_frames": 1, "lufs": 1.0, "lra": 2.0}}}
+def twin_checks(a, P, chk, na):
+    """the render next to the video it was made after"""
+    for n, w in NARRATED.items(): na(n, f"needs a {w}; this format has none (profile voice=none, proven on the reference)")
+    T = P["twin"]; loud = has_sound(a.video); words = spoken(a.video) if loud else ["(no sound track: cannot be checked)"]; chk("speech_in_render", words[:5], not words, "none, like the reference", "a video with a narrator must go through the narrated checks")
+    ch, li = curves(a.video, T["fps"]); fps = rate_of(a.video); chk("length_frames", [len(li), fps], len(li) == T["frames"] and fps == T["fps"], f"== {T['frames']} at {T['fps']} fps", "same length as the reference, frame for frame")
+    cuts = scene_times(a.video, 0.30); tol = (T["tol"]["cut_frames"] + 0.5) / T["fps"]; miss = same_cut(T["cuts"], scene_times(a.video, 0.10), tol); chk("hard_cuts", miss, not miss, f"every hard cut of the reference {[round(c, 2) for c in T['cuts']]} within {T['tol']['cut_frames']} frame", f"cuts the render does not have; its own hard cuts: {[round(c, 2) for c in cuts]}")
+    r = alike(ch, T["change"]); chk("change_curve_r", r, r >= T["min_change_r"], f">= {T['min_change_r']} ({T['bar']})", "the rhythm of the picture: how much it changes from frame to frame")
+    r = alike(li, T["light"]); chk("light_curve_r", r, r >= T["min_light_r"], f">= {T['min_light_r']} ({T['bar']})", "flashes and dark frames where the reference has them")
+    i, g = loudness(a.video); chk("loudness", [i, g], i is not None and abs(i - T["lufs"]) <= T["tol"]["lufs"] and abs(g - T["lra"]) <= T["tol"]["lra"], f"{T['lufs']} LUFS +-{T['tol']['lufs']}, range {T['lra']} +-{T['tol']['lra']}", "as loud and as dynamic as the reference")
+    h = holes(a.video) if loud else None; chk("sound_holes_s", h, h is not None and h <= T["holes_s"], f"<= {T['holes_s']} (reference)", "near-silence of half a second or more in the finished sound")
 # ---------- calibrate ----------
 def calibrate(a):
-    dur = probe(a.video); ms = motion_per_sec(a.video); thr = float(np.percentile(ms, 15)); act, hop = vad(a.vo_stem); gaps = longest_gaps(act, hop)
+    dur = probe(a.video); ms = motion_per_sec(a.video); thr = float(np.percentile(ms, 15))
+    if a.no_voice:
+        V = twin_profile(a)
+        if V is None: return 2
+        trans = scene_times(a.video, 0.10, 0, a.t1); prof = {"source": a.video, "video_sha": sha(a.video), "window_s": a.t1, "duration": dur, "motion_mean": round(float(np.mean(ms)), 2), "motion_p15": round(thr, 2), "longest_static_s": static_run(ms, thr), "transitions": len(trans), "transitions_per_10s": buckets(trans, a.t1),
+            "replay_runs": replay_runs(phashes(a.video)), "sharpness_median": round(float(np.median(sharpness(a.video))), 1), "tolerances": {"static_x": 1.5, "motion_x": 0.5, "density_x": 0.8, "sharp_x": 0.5}, **V}
+        json.dump(prof, open(a.out, "w"), indent=1); print(json.dumps({k: v for k, v in prof.items() if k != "twin"}, indent=1)); print("twin:", {k: v for k, v in prof["twin"].items() if k not in ("change", "light")}); return 0
+    act, hop = vad(a.vo_stem); gaps = longest_gaps(act, hop)
     cuts = scene_times(a.video, 0.30, 0, a.t1); trans = scene_times(a.video, 0.10, 0, a.t1); words = words_from(a.vo_stem); starts = [w[1] for w in words]
     cow = round(sum(1 for c in cuts if any(abs(c - s) <= 0.12 for s in starts)) / len(cuts), 2) if cuts else 0
     hashes = phashes(a.video); rep = replay_runs(hashes); sh = sharpness(a.video)
@@ -122,7 +173,7 @@ def calibrate(a):
     json.dump(prof, open(a.out, "w"), indent=1); print(json.dumps(prof, indent=1)); return 0
 # ---------- gate ----------
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--calibrate", action="store_true"); ap.add_argument("--ref-selftest", action="store_true"); ap.add_argument("--video", required=True); ap.add_argument("--vo-stem"); ap.add_argument("--nonvo-stem"); ap.add_argument("--out"); ap.add_argument("--t1", type=float, default=45.0)
+    ap = argparse.ArgumentParser(); ap.add_argument("--calibrate", action="store_true"); ap.add_argument("--ref-selftest", action="store_true"); ap.add_argument("--video", required=True); ap.add_argument("--vo-stem"); ap.add_argument("--nonvo-stem"); ap.add_argument("--out"); ap.add_argument("--t1", type=float, default=45.0); ap.add_argument("--no-voice", action="store_true", help="calibrate on a reference without a narrator"); ap.add_argument("--note", default="", help="who said this format has no voice, in their words")
     ap.add_argument("--spec"); ap.add_argument("--mix"); ap.add_argument("--manifest"); ap.add_argument("--lane"); ap.add_argument("--profile"); ap.add_argument("--mix-report"); ap.add_argument("--plate"); ap.add_argument("--json"); ap.add_argument("--hook-window", type=float, default=45.0)
     a = ap.parse_args()
     if a.calibrate: return calibrate(a)
@@ -139,6 +190,13 @@ def main():
     trans = scene_times(a.video, 0.10, 0, hw); cuts = scene_times(a.video, 0.30, 0, hw); b = buckets(trans, hw); rb = P["transitions_per_10s"][: len(b)]; floor = [round(T["density_x"] * x, 1) for x in rb]
     chk("density_per_10s", b, all(x >= f for x, f in zip(b, floor)), f">= {floor} (ref {rb} x{T['density_x']})", "edit events per 10 s in the hook, bucket by bucket, measured on the render like the reference")
     sh = sharpness(a.video); shm = round(float(np.median(sh)), 1); chk("sharpness_median", shm, shm >= T["sharp_x"] * P["sharpness_median"], f">= {T['sharp_x'] * P['sharpness_median']:.1f} (ref {P['sharpness_median']})", "a soft upscale reads as unfinished")
+    if P.get("voice") == "none":   # no narrator: compare with the reference frame by frame, and stop here
+        lane = json.load(open(a.lane)) if a.lane and os.path.exists(a.lane) else None
+        if not a.ref_selftest:
+            if lane is None: print("watch_gate REFUSED: --lane required"); return 2
+            shas["lane"] = sha(a.lane); chk("lane_voice", lane.get("voice"), lane.get("voice") == "none", '== "none"', "only a lane that says it has no narrator may use a profile without one", "lane")
+        twin_checks(a, P, chk, lambda n, why: checks.append({"check": n, "value": None, "threshold": "N/A", "verdict": "N/A", "level": "format", "why": why}))
+        return finish(a, checks, shas, dur, P, lane)
     # VO stem: either given, or taken from the mix report
     MR = json.load(open(a.mix_report)) if a.mix_report and os.path.exists(a.mix_report) else {}
     stem = lambda k: (MR.get("stems", {}).get(k) or {}).get("path")
@@ -329,7 +387,7 @@ def strips(video, outdir, dur, fps=4):
         p = os.path.join(outdir, f"strip_{s:03d}s.jpg"); subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(s), "-t", "33", "-i", video, "-vf", f"fps={fps},scale=200:-1,tile=8x17", "-frames:v", "1", "-q:v", "4", p]); paths.append(p)
     return paths
 def finish(a, checks, shas, dur, P, lane=None):
-    out = os.path.splitext(a.json or a.video)[0]; paths = strips(a.video, out + "_strips", dur); verdict = "PASS" if all(c["verdict"] == "PASS" for c in checks) else "FAIL"
+    out = os.path.splitext(a.json or a.video)[0]; paths = strips(a.video, out + "_strips", dur); verdict = "PASS" if all(c["verdict"] == "PASS" or (c["verdict"] == "N/A" and P.get("voice") == "none") for c in checks) else "FAIL"
     rep = {"video": a.video, "duration": dur, "verdict": verdict, "profile": a.profile, "sha256": dict(shas, strips={os.path.basename(p): sha(p) for p in paths}), "checks": checks, "strips": paths, "promise_proof": (lane or {}).get("promise", {}).get("proof_shots"),
            "rule": "deliver.py recomputes every sha above; WATCH_NOTES must name each strip's sha8 and agree with these numbers; a listen record is REQUIRED"}
     json.dump(rep, open(a.json or out + "_watch.json", "w"), indent=1)

@@ -21,6 +21,83 @@
   "R34, Bayside Blue (Recommended)",
   "you need to figure out the highest quality version that's physically, humanly possible to make this look exactly like what they did.",
   "in terms of the realism and the editing style in the song, the same.",
-  "Yes, run it all (Recommended)"
- ]
+  "Yes, run it all (Recommended)",
+  "i don't have a delivery check for a voice over, thee's no voice ove in the original video"
+ ],
+ "stage": 6,
+ "voice": "none",
+ "voice_note": "No narrator: \"i don't have a delivery check for a voice over, thee's no voice ove in the original video\" (owner, 2026-12-31). Graded against the original frame by frame instead.",
+ "promise": {
+  "claim": "a real street photo of a blue R34 becomes the ice-night film",
+  "proof_shots": [
+   "D01"
+  ],
+  "by_s": 3.0
+ },
+ "ledger": "assets/gtr_remake/CLIP_LEDGER.json",
+ "style_profile": "assets/gtr_remake/gates/style_profile.json",
+ "gates": {
+  "bank": {
+   "cmd": [
+    "bank",
+    "--ledger",
+    "assets/gtr_remake/CLIP_LEDGER.json"
+   ],
+   "needs": [
+    "assets/gtr_remake/CLIP_LEDGER.json"
+   ],
+   "from_stage": 5
+  },
+  "hook": {
+   "cmd": [
+    "hook",
+    "--video",
+    "{render}",
+    "--targets",
+    "assets/gtr_remake/gates/hook_targets.json",
+    "--t1",
+    "28.93"
+   ],
+   "needs": [
+    "{render}",
+    "assets/gtr_remake/gates/hook_targets.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  },
+  "listen": {
+   "cmd": [
+    "listen",
+    "--video",
+    "{render}",
+    "--targets",
+    "assets/gtr_remake/gates/listen_targets.json",
+    "--t1",
+    "28.93"
+   ],
+   "needs": [
+    "{render}",
+    "assets/gtr_remake/gates/listen_targets.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  },
+  "watch": {
+   "cmd": [
+    "watch",
+    "--video",
+    "{render}",
+    "--lane",
+    "assets/gtr_remake/lane.json",
+    "--profile",
+    "assets/gtr_remake/gates/style_profile.json"
+   ],
+   "needs": [
+    "{render}",
+    "assets/gtr_remake/gates/style_profile.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  }
+ }
 }

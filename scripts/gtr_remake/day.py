@@ -1,6 +1,7 @@
 """day.py - frames 0-484: two photos of the car, the floating editor over a dark desk, export, and the video card that swallows the screen.
 Everything is our own: plates and hands from our clips, interface from ui.py. Positions are fractions of the frame, times are frame numbers."""
 from fx import *
+from fx import _rides
 from PIL import Image, ImageDraw, ImageFont
 Yn, Xn = YY / H, XX / W; KD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../output/gtr_remake/cache/keyed/"); BD = A + "ui/boards/"; SC = 1.5; SH = dict(H01=1248, H02=1248, H03=1280, K02=1280, K03=1280)
 def pick(d, f): return d.get(int(f), 0.)
@@ -134,13 +135,16 @@ def grab(g, i):
     """After the pinch both cards drop towards the ground, shrinking and losing focus."""
     G = (G1, G2)[i]; return rect(*[K(g, *[(k, v[c]) for k, v in sorted(G.items())]) for c in range(4)], k=(-.012, -.010)[i], t=.003)
 # ------------------------------------------------------------------ 0-101 daylight
+def street(key):
+    """Hand-held drift of a street shot (camera_path.json), as a function of time -> 3x3 matrix that goes in front of the shot's own."""
+    d = _rides()["street"][key]; q = np.float32(d["path"]); t = np.arange(len(q)) + d["first"]; z, sx, sy = d["base"]; b = np.vstack([M(z, .5, .5, dx=sx, dy=sy), [0, 0, 1]]); return lambda g: np.vstack([M(np.interp(g, t, q[:, 3]), .5, .5, rot=-np.interp(g, t, q[:, 2]), dx=np.interp(g, t, q[:, 0]), dy=np.interp(g, t, q[:, 1])), [0, 0, 1]]) @ b
 R0 = path((41, (.82, .84)), (46, (.735, .765)), (48, (.745, .745)), (50, (.785, .69)), (52, (.90, .615)), (55, (.90, .535)), (58, (.875, .475)), (61, (.83, .425)), (63, (.72, .355)), (65, (.555, .315)), (66, (.46, .325)), (67, (.415, .36)), (69, (.41, .425)), (71, (.50, .455)), (73, (.63, .53)), (75, (.775, .575)), (77, (.92, .60)), (79, (1.15, .63)))
 R1 = path((85, (1.30, .56)), (86, (1.12, .565)), (87, (.96, .565)), (88, (.79, .565)), (89, (.665, .56)), (91, (.64, .535)), (92, (.67, .528)), (93, (.735, .525)), (95, (.74, .54)), (97, (.80, .56)), (99, (.92, .58)), (101, (1.10, .60)))
 TOP = path((2, (.60, 1.05)), (3, (.60, .905)), (4, (.61, .81)), (6, (.612, .665)), (8, (.622, .545)), (10, (.628, .488)), (12, (.625, .466)), (14, (.620, .459)), (20, (.614, .461)), (36, (.612, .462)))
 TOP2 = path((37, (.608, .486)), (40, (.606, .487)), (42, (.606, .497)), (44, (.607, .521)), (46, (.612, .566)), (48, (.625, .648)), (50, (.635, .775)), (52, (.640, .945)), (54, (.645, 1.12)))
 TOP3 = path((77, (.53, 1.08)), (79, (.535, .925)), (81, (.592, .795)), (83, (.605, .695)), (85, (.620, .628)), (87, (.628, .580)), (89, (.624, .556)), (91, (.622, .534)), (93, (.612, .520)), (95, (.622, .524)), (97, (.625, .534)), (99, (.622, .560)), (102, (.615, .62)))
 def scene_a(f):
-    p = 6 + f * .8; x = move(P("D01").big(p), lambda g: M(1.045, .5, .5, rot=wob(g, 1, .18), dx=wob(g, 2, .0022), dy=wob(g, 3, .0016) + .004), f, .5); x = grade_day(x, False)
+    p = 6 + f * .8; st = street("a"); x = move(P("D01").big(p), lambda g: (st(g)[:2] @ np.vstack([M(1.045, .5, .5, rot=wob(g, 1, .18), dx=wob(g, 2, .0022), dy=wob(g, 3, .0016) + .004), [0, 0, 1]])).astype(np.float32), f, .5); x = grade_day(x, False)
     if f <= 3: x = wash(x, pick({0: .33, 1: .165, 2: .05, 3: .01}, f), (1., 1., .97), .82)
     if f >= 2:
         i = int(round(lin(f, (2, 2), (14, 6), (20, 12), (25, 27), (27.5, 36), (31, 40), (36, 50)))); dark = pick({30: .22, 31: .16, 32: .20, 33: .42}, f) or 1.; b = lin(f, (3, .30), (8, .62), (12, .92)) * dark; L = phone("H01", i, screen("D01", round(b, 2), pick({28: .10, 29: .34}, f)))
@@ -150,7 +154,7 @@ def scene_a(f):
     return x
 def blob(cx, cy, rx, ry, p=2.): return np.exp(-(np.abs((Xn - cx) / rx)**p + np.abs((Yn - cy) / ry)**p)).astype(np.float32)
 def scene_b(f):
-    p = 4 + (f - 37) * .8; x = P("D03").big(p); cy = lambda g: K(g, (37, -.012), (50, .000), (60, .016), (70, .030), (80, .037), (101, .040)); x = move(x, lambda g: M(1.10, .5, .5, rot=wob(g, 6, .2) + .3, dx=wob(g, 7, .003), dy=cy(g) + wob(g, 8, .0018)), f, .5); x = grade_day(x, True)
+    p = 4 + (f - 37) * .8; x = P("D03").big(p); cy = lambda g: K(g, (37, -.012), (50, .000), (60, .016), (70, .030), (80, .037), (101, .040)); st = street("b"); x = move(x, lambda g: (st(g)[:2] @ np.vstack([M(1.10, .5, .5, rot=wob(g, 6, .2) + .3, dx=wob(g, 7, .003), dy=cy(g) + wob(g, 8, .0018)), [0, 0, 1]])).astype(np.float32), f, .5); x = np.power(np.clip(grade_day(x, True), 0, 1), K(f, (37, .93), (86, .92), (94, 1.)))
     if f < 77:
         hot = lin(f, (63.5, 0), (65, .40), (66, .80), (67, 1.), (68, 1.), (69, .92), (70, .72), (71, .50), (72, .22), (73, 0)); inv = pick({66: .55, 67: 1., 68: .75, 69: .25}, f); a = lin(f, (70, 1.), (72, .95), (73, .82), (74, .5), (75, .24), (76.5, 0))
         for i, (n, q, t0) in enumerate((("D01", C1, 0), ("D03", C2, 42))):
@@ -215,7 +219,7 @@ def panel_a(f):
         t = out(seg(f, 143, 150)); a = lin(f, (143, 0), (146, .7), (149, 1), (157, 1), (159.5, 0)); PT = "Set up the R34 Studio video editor for yourself, so we can edit videos on a professional timeline together. 1. Open the setup guide"; n = int(lin(f, (144, 0), (155, len(PT)))); pc = put(blank(430, 176), bd("pcard")); pc = put(pc, text(PT[:n], 17.5, 385, 430, 176, 22, 20, 1.20)) if n else pc; c = put(c, pc, lerp(300, 338, t), lerp(176, 160, t), .9 + .1 * t, a=a); c = put(c, bd("logo"), lerp(226, 296, t), lerp(78, 98, t), lerp(.62, .86, t), a=lin(f, (142.5, 0), (145, 1), (157, 1), (159.5, 0)))
     k = pick({155: .39, 156: .87, 157: .73, 158: .475, 159: .275, 160: .135, 161: .04}, f)
     if k: m = sheet_mask(); c = c * (1 - m) + flashL(c, k) * m
-    k = pick({224: .36, 225: .72, 226: .83, 227: .80, 228: .74, 229: .6}, f); return flashL(c, k) if k else c
+    k = pick({224: .42, 225: .73, 226: .83, 227: .80, 228: .74, 229: .6}, f); return flashL(c, k) if k else c
 # ------------------------------------------------------------------ keyboard
 ROWS = [("QWERTYUIOP", .137, .0895, .6655, 0), ("ASDFGHJKL", .172, .0915, .7085, 0), ("ZXCVBNM", .262, .0950, .7545, 0)]; KEYS = {}
 for r_, (ks, x0_, dx_, y_, _) in enumerate(ROWS): KEYS.update({k: (x0_ + i * dx_, y_, r_) for i, k in enumerate(ks)})
@@ -268,27 +272,33 @@ TYPE = ((178, 212), (316, 357))
 def typing(g, w=6.): return max(float(smooth((g - a) / w + .5) * (1 - smooth((g - b) / w + .5))) for a, b in TYPE)
 UP = lambda g: K(g, (176, .055), (179, .020), (182, .004), (187, 0), (208, 0), (212, .006), (216, .030)) if g < 260 else K(g, (314, .055), (317, .020), (320, .004), (324, 0), (350, 0), (354, .006), (358, .030))
 TP = lambda f: lin(f, (177, 12), (214, 66)) if f < 260 else lin(f, (315, 65), (356, 118))
+def bob(g, h):
+    """Shift (x, y) and tilt of a typing hand: the forearm moves with every stroke, not only the fingers."""
+    d = _rides()["typing"][h]; t = sorted(map(int, d)); return [float(np.interp(g, t, [d[str(k)][c] for k in t], 0., 0.)) for c in range(3)]
 def track(n, ox, own, f):
     """Fingertip track of one hand. Near the keyboard it eases between its own track and its place over the keys, so a change of pose never jumps."""
     u, v = tip(n, int(round(TP(f))))
-    def t(g): k = typing(g); a = own(g); return a if k == 0 else (lerp(a[0], u + ox, k), lerp(a[1], v + .070 + UP(g), k))
+    def t(g):
+        k = typing(g); a = own(g)
+        if k == 0: return a
+        b = bob(g, n[-1]); return lerp(a[0], u + ox, k) + b[0], lerp(a[1], v + .070 + UP(g), k) + b[1]
     return t
 RH = [      # right hand: from, to, clip, clip frame, size, tilt, shadow
  (90, 138, "H02", V((102, 20), (110, 18), (114, 8), (138, 2)), Z((102, .84), (126, .84), (136, .94)), Z((102, 14), (110, 4), (118, 2), (130, -10), (136, -18), (138, -14)), .5),
  (138, 149, "K02_R", V((138, 6), (149, 16)), .98, Z((138, 0), (142, 8), (149, 4)), .4),
  (149, 164, "H02", V((149, 2), (164, 12)), .84, Z((149, 2), (156, 8), (164, -6)), .5),
  (164, 178, "K02_R", V((164, 2), (178, 16)), .98, Z((164, -8), (170, 10), (178, 6)), .4),
- (178, 213, "K03_R", TP, 1.0, 0., .55),
+ (178, 213, "K03_R", TP, 1.0, lambda g: -bob(g, "R")[2], .55),
  (213, 236, "K02_R", V((212, 4), (236, 16)), Z((214, 1.0), (219, 1.12), (228, 1.12), (234, 1.0), (236, .98)), Z((212, 14), (216, 9), (218, 2), (220, -3), (222, -3), (224, 1), (228, 1), (230, 8), (232, 14), (236, 20)), .4),
- (236, 279, "H02", V((236, 12), (244, 8), (252, 0), (259, 2), (261, 12), (262, 32), (263, 60), (264, 80), (265, 92), (272, 106), (273, 100), (274, 78), (275, 62), (276, 44), (278, 14)), Z((236, .84), (252, .90), (260, 1.02), (263, 1.02), (269, 1.10), (272, 1.12), (274, 1.05), (276, .96), (279, .92)), Z((236, 8), (250, 4), (254, 2), (258, 10), (263, 13), (267, 4), (272, -8), (274, -11), (276, -17), (279, -22)), .5),
+ (236, 279, "H02", V((236, 12), (244, 8), (252, 0), (258, 2), (259, 10), (260, 28), (261, 52), (262, 72), (263, 84), (265, 94), (272, 106), (273, 100), (274, 78), (275, 62), (276, 44), (278, 14)), Z((236, .84), (252, .90), (260, 1.02), (263, 1.02), (269, 1.10), (272, 1.12), (274, 1.05), (276, .96), (279, .92)), Z((236, 8), (250, 4), (254, 2), (258, 10), (263, 13), (267, 4), (272, -8), (274, -11), (276, -17), (279, -22)), .5),
  (279, 288, "K02_R", V((278, 16), (287, 8)), .98, Z((276, -6), (280, 6), (287, 10)), .4),
  (288, 303, "H02", V((287, 10), (292, 22), (300, 23), (303, 12)), .84, Z((287, 8), (295, 10), (303, -4)), .5),
  (303, 316, "K02_R", V((303, 4), (316, 20)), .98, Z((303, -8), (308, 8), (316, 6)), .4),
- (316, 357, "K03_R", TP, 1.0, 0., .55),
+ (316, 357, "K03_R", TP, 1.0, lambda g: -bob(g, "R")[2], .55),
  (357, 478, "K02_R", V((356, 80), (376, 94), (400, 106), (412, 110), (430, 118), (470, 138)), .98, Z((356, -4), (366, 2), (380, 10), (392, 8), (411, 6), (430, 10), (446, 12), (462, 4), (471, 6), (477, 2)), .45),
  (478, 487, "H02", V((477, 6), (481, 20), (485, 34)), .86, Z((477, 2), (482, -2), (485, -6)), .3)]
 LP = V((102, 84), (156, 84), (160, 96), (178, 100), (214, 96), (240, 104), (290, 112), (312, 108), (356, 100), (380, 108), (420, 114), (484, 114))
-LH = [(90, 178, "K02_L", LP, 1.0, LR, .55), (178, 213, "K03_L", TP, 1.0, 0., .55), (213, 316, "K02_L", LP, 1.0, LR, .55), (316, 357, "K03_L", TP, 1.0, 0., .55), (357, 487, "K02_L", LP, 1.0, LR, .55)]
+LH = [(90, 178, "K02_L", LP, 1.0, LR, .55), (178, 213, "K03_L", TP, 1.0, lambda g: -bob(g, "L")[2], .55), (213, 316, "K02_L", LP, 1.0, LR, .55), (316, 357, "K03_L", TP, 1.0, lambda g: -bob(g, "L")[2], .55), (357, 487, "K02_L", LP, 1.0, LR, .55)]
 def raised(f):
     """The arm lifted in front of the panel is lit from behind and above: bright back of the hand, fingers falling into shade."""
     k, q = lin(f, (250, 0), (254, 1), (269, 1), (274, 0)), lin(f, (215, 0), (219, 1), (230, 1), (235, 0)); x0 = RT(f)[0]
@@ -311,7 +321,7 @@ def desk_phone(x, f):
     _, L = desk_parts(); c = HP.mean(0); t = lambda g: K(g, (101, 0), (103, .10), (106, .55), (108, .86), (110, 1.), (112, 1.)); m = lambda g: M(1 + .12 * (1 - t(g)), c[0], c[1], rot=lerp(-20, 27, t(g)), dx=lerp(.585 - c[0], -.029, t(g)), dy=lerp(.775 - c[1], -.040, t(g))); n = 8 if f < 110 else 1; acc = 0
     for g in times(f, .6, n): acc = acc + cv2.warpAffine(L, m(g).astype(np.float32), (W, H))
     return over(x, acc / n)
-def scene_c(f):
+def scene_c(f, own=True):
     mon = lin(f, (226, 0), (232, 1)); x = desk(f, mon); x = desk_phone(x, f); x = warp(x, cam_desk(f)); s = fl(f, 20)
     if f <= 229:
         t = clamp((f - 226) / 3.); q = QA * (1 - t) + (QB + [0, .012]) * t if f > 226 else QA; a = lin(f, (94, 0), (96, .35), (99, .8), (101, 1), (226, 1), (227, .95), (228, .74), (229, .55), (230, 0)) if f > 101 else 1.; x = blit(x, panel_a(f), q + s, a)
@@ -327,7 +337,7 @@ def scene_c(f):
         L = vid(); k = pick({470: .18, 471: .72, 472: 1., 473: .90, 474: .66, 475: .34, 476: .08}, f); q = vid_q(f); pz = pick({463: .5, 464: .35, 465: .2, 482: .03, 483: .06, 484: .12}, f); x = glow(x, q, (1.0, .22, .42), .20 + .62 * k, 40 + 60 * k); L = tintL(L, k * .94, (1.0, .10, .30), .50, .22) if k else L
         if pz: h, w = L.shape[:2]; L = np.mean([cv2.warpAffine(L, np.float32([[1 + pz * u, 0, -w / 2 * pz * u], [0, 1 + pz * u, -h * .56 * pz * u]]), (w, h)) for u in np.linspace(-.5, .5, 9)], 0)
         x = blit(x, L, vid_q, pick({463: .55, 464: .92}, f) or 1., f=f, shutter=.5)
-    return hands(x, f)
+    return hands(x, f) if own else x
 # ------------------------------------------------------------------ joins and finish
 def split(x, k):
     """Colour split that grows towards the edges while the street turns into the desk."""
@@ -340,5 +350,6 @@ def render(f):
     if f < 37: return finish(scene_a(f), f, True)
     if f < 94: return finish(scene_b(f), f, True)
     if f < 102:
-        k = pick({94: .04, 95: .10, 96: .18, 97: .27, 98: .35, 99: .45, 100: .68, 101: .88}, f); a = split(scene_b(f), pick({94: .003, 95: .007, 96: .010, 97: .012, 98: .014, 99: .013, 100: .010, 101: .006}, f)); b = scene_c(max(f, 100.9) if f >= 100 else 101); x = a * (1 - k) + b * k; pa = pick({94: .12, 95: .3, 96: .5, 97: .68, 98: .8, 99: .85, 100: .6, 101: .3}, f); e = bd("A_base"); ed = np.dstack([np.clip(e[..., :3] - e[..., 3:] * .13, 0, 1), np.clip(e[..., :3].max(2) - .13, 0, 1)]).astype(np.float32); x = blit(x, over4(ed, bd("A_head")), QA, pa); return finish(x, f, False)
+        k = pick({96: .01, 97: .05, 98: .10, 99: .16, 100: .29, 101: .70}, f); kh = pick({94: .05, 95: .16, 96: .36, 97: .62, 98: .80, 99: .92, 100: 1., 101: 1.}, f); a = split(scene_b(f), pick({94: .003, 95: .007, 96: .010, 97: .012, 98: .014, 99: .013, 100: .010, 101: .006}, f)); g = max(f, 100.9) if f >= 100 else 101; b = scene_c(g); m = cv2.GaussianBlur(smooth((np.abs(b - scene_c(g, False)).max(2) - .012) / .05).astype(np.float32), (0, 0), 1.2)[..., None]      # m: the hands at the desk, there before the room is
+        k = k + (kh - k) * m; x = a * (1 - k) + b * k; pa = pick({94: .05, 95: .2, 96: .5, 97: .78, 98: .9, 99: .92, 100: .75, 101: .32}, f); e = bd("A_base"); ed = np.dstack([np.clip(e[..., :3] - e[..., 3:] * .13, 0, 1), np.clip(e[..., :3].max(2) - .13, 0, 1)]).astype(np.float32); x = blit(x, over4(ed, bd("A_head")), QA, pa); return finish(x, f, False)
     return finish(scene_c(f), f, False)

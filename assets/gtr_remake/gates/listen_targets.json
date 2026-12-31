@@ -1,0 +1,14 @@
+{
+ "reference": "https://www.instagram.com/p/DeaZL1lo3La/ (local copy, never in the repo)",
+ "t0": 0.0,
+ "t1": 28.93,
+ "band": 0.35,
+ "measured": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 8.3,
+  "silent_frac": 0.0,
+  "longest_silence_s": 0,
+  "max_dip_lu": 5.0,
+  "floor_lufs": -19.1
+ }
+}

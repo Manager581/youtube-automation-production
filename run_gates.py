@@ -314,7 +314,7 @@ def cmd_title(args):
 
 def cmd_watch(args):
     """WATCH gate v2: grades the RENDERED pixels and stems against the calibrated reference style profile; sha-bound; unmeasurable = FAIL."""
-    cmd=[sys.executable, os.path.join(REPO,"scripts","watch_gate.py"), "--video", args.video, "--spec", args.spec, "--mix", args.mix, "--manifest", args.manifest, "--lane", args.lane, "--profile", args.profile] + (["--mix-report", args.mix_report] if args.mix_report else []) + (["--plate", args.plate] if args.plate else []) + (["--json", args.json] if args.json else [])
+    cmd=[sys.executable, os.path.join(REPO,"scripts","watch_gate.py"), "--video", args.video, "--lane", args.lane, "--profile", args.profile] + [x for k in ("spec", "mix", "manifest") if getattr(args, k) for x in ("--" + k, getattr(args, k))] + (["--mix-report", args.mix_report] if args.mix_report else []) + (["--plate", args.plate] if args.plate else []) + (["--json", args.json] if args.json else [])
     return subprocess.run(cmd, cwd=REPO).returncode
 
 def cmd_voqc(args):
@@ -406,7 +406,7 @@ def main():
     p = sub.add_parser("assembly"); p.add_argument("--report", required=True); p.set_defaults(fn=cmd_assembly)
     p = sub.add_parser("listen"); p.add_argument("--video", required=True); p.add_argument("--targets", required=True); p.add_argument("--t0", type=float, default=0.0); p.add_argument("--t1", type=float, default=45.0); p.set_defaults(fn=cmd_listen)
     p = sub.add_parser("title"); p.add_argument("titles", nargs="+"); p.set_defaults(fn=cmd_title)
-    p = sub.add_parser("watch"); p.add_argument("--video", required=True); p.add_argument("--spec", required=True); p.add_argument("--mix", required=True); p.add_argument("--manifest", required=True); p.add_argument("--lane", required=True); p.add_argument("--profile", required=True); p.add_argument("--mix-report"); p.add_argument("--plate"); p.add_argument("--json"); p.set_defaults(fn=cmd_watch)
+    p = sub.add_parser("watch"); p.add_argument("--video", required=True); p.add_argument("--spec", help="required by watch_gate unless the profile has no narrator"); p.add_argument("--mix"); p.add_argument("--manifest"); p.add_argument("--lane", required=True); p.add_argument("--profile", required=True); p.add_argument("--mix-report"); p.add_argument("--plate"); p.add_argument("--json"); p.set_defaults(fn=cmd_watch)
     p = sub.add_parser("voqc"); p.add_argument("--lines", required=True); p.add_argument("--manifest", required=True); p.add_argument("--profile", required=True); p.add_argument("--json"); p.set_defaults(fn=cmd_voqc)
     p = sub.add_parser("wordedit"); p.add_argument("--spec", required=True); p.set_defaults(fn=cmd_wordedit)
     p = sub.add_parser("deliver"); p.add_argument("--render", required=True); p.add_argument("--lane", required=True); p.add_argument("--caption"); p.set_defaults(fn=cmd_deliver)
