@@ -1,0 +1,32 @@
+{
+ "posted": "2026-12-31, on the owner's word: \"post it to my tiktok, instagram and youtube - mark as live\", accounts named by the owner",
+ "file": "R34_reel_rebuilt_sound_1410cc9c.mp4",
+ "sha256": "1410cc9c4481bb851e47c7d6fc26bc96476d7637f596f8a30ea084097120ad22 (checked in the browser before each upload)",
+ "youtube": {
+  "channel": "Jeff Lawrence @jefflawrence5844",
+  "url": "https://www.youtube.com/shorts/Fm0uWosuIkQ",
+  "visibility": "Public",
+  "title": "I asked ChatGPT to freeze a Nissan Skyline GT-R R34",
+  "description": "Inspired by 360.mediaedits on Instagram.\n\n#R34 #SkylineGTR #CarEdit",
+  "made_for_kids": false,
+  "ai_use": "Yes",
+  "checks": "no issues found"
+ },
+ "tiktok": {
+  "account": "bingbingbong_1738",
+  "url": "https://www.tiktok.com/@bingbingbong_1738/video/7725493216102976789",
+  "visibility": "Everyone",
+  "caption": "I asked ChatGPT to freeze a Nissan Skyline GT-R R34. 🧊 Inspired by 360.mediaedits on Instagram. #R34 #SkylineGTR #CarEdit",
+  "ai_label": true,
+  "checks": "music: no issues. Content check before posting: \"Content may be restricted\", reason \"Unoriginal, low-quality, and QR code content\" (can still be posted, may not be recommended). It went through TikTok's review within a minute after posting."
+ },
+ "instagram": {
+  "account": "jeffs_builds_",
+  "url": "https://www.instagram.com/jeffs_builds_/reel/DhnkejoAQCH/",
+  "visibility": "public account",
+  "caption": "I asked ChatGPT to freeze a Nissan Skyline GT-R R34. 🧊\n\nInspired by @360.mediaedits\n\n#R34 #SkylineGTR #CarEdit",
+  "ai_label": true,
+  "sound": "our own soundtrack, not the original reel's audio (that needs the silent cut and 'Use audio' in the phone app)"
+ },
+ "public_check": "read back without signing in: YouTube 200 (a private video of the same channel gives 403), TikTok status 0 (a private one gives 10204). Instagram shows a login page to visitors, so there: is_private false, reel on the profile, plays with sound."
+}
