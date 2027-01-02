@@ -1,0 +1,87 @@
+{
+ "lane": "scan_vs_math",
+ "subject": "A cobblestone street: a real photo scan on the left, the same street drawn by code on the right, one zoom from 3 m to 12 mm",
+ "reference": "https://www.instagram.com/reels/Dhf_yG9h2_g/",
+ "spec": {
+  "frames": 518,
+  "fps": 30,
+  "w": 1080,
+  "h": 1920
+ },
+ "prototypes_required": [],
+ "budget": {
+  "stills": 0,
+  "clips": 0,
+  "retakes": 0,
+  "extra_credits": 0
+ },
+ "owner_words": [
+  "remake something like this : https://www.instagram.com/reels/Dhf_yG9h2_g/"
+ ],
+ "stage": 6,
+ "voice": "none",
+ "voice_note": "No narrator: the original is music only (whisper finds no speech in it). Graded against the original frame by frame instead.",
+ "no_clips_note": "Nothing in this reel comes from an image or video generator. The right half is scripts/scan_vs_math/street.metal, the left half is Poly Haven's cobblestone_floor_08 (CC0, Rob Tuytel); both are traced by scripts/scan_vs_math/render.swift.",
+ "promise": {
+  "claim": "a 56 MB photo scan and 14 KB of code show the same street; only one survives the zoom",
+  "proof_shots": [
+   "SPLIT"
+  ],
+  "by_s": 3.0
+ },
+ "ledger": "assets/scan_vs_math/CLIP_LEDGER.json",
+ "style_profile": "assets/scan_vs_math/gates/style_profile.json",
+ "gates": {
+  "hook": {
+   "cmd": [
+    "hook",
+    "--video",
+    "{render}",
+    "--targets",
+    "assets/scan_vs_math/gates/hook_targets.json",
+    "--t1",
+    "17.27"
+   ],
+   "needs": [
+    "{render}",
+    "assets/scan_vs_math/gates/hook_targets.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  },
+  "listen": {
+   "cmd": [
+    "listen",
+    "--video",
+    "{render}",
+    "--targets",
+    "assets/scan_vs_math/gates/listen_targets.json",
+    "--t1",
+    "17.27"
+   ],
+   "needs": [
+    "{render}",
+    "assets/scan_vs_math/gates/listen_targets.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  },
+  "watch": {
+   "cmd": [
+    "watch",
+    "--video",
+    "{render}",
+    "--lane",
+    "assets/scan_vs_math/lane.json",
+    "--profile",
+    "assets/scan_vs_math/gates/style_profile.json"
+   ],
+   "needs": [
+    "{render}",
+    "assets/scan_vs_math/gates/style_profile.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "reference": "output/scan_vs_math/reference/ref.mp4",
+ "t0": 0.0,
+ "t1": 17.27,
+ "band": 0.35,
+ "measured": {
+  "integrated_lufs": -14.0,
+  "lra_lu": 1.1,
+  "silent_frac": 0.056,
+  "longest_silence_s": 1,
+  "max_dip_lu": 22.1,
+  "floor_lufs": -36.1
+ }
+}

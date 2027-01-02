@@ -1,0 +1,17 @@
+{
+ "reference": "output/scan_vs_math/reference/ref.mp4",
+ "t0": 0.0,
+ "t1": 17.27,
+ "band": 0.35,
+ "measured": {
+  "hard_cuts": 0,
+  "transitions": 1,
+  "transitions_first12s": 0,
+  "longest_gap_s": 14.67,
+  "onsets_per_min": 274.5,
+  "cut_on_onset_rate": 0.0,
+  "integrated_lufs": -14.0,
+  "lra_lu": 1.1,
+  "max_dip_lu": 8.7
+ }
+}
