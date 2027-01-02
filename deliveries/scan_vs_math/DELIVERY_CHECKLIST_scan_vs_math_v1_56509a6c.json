@@ -1,0 +1,13 @@
+{
+ "render": "output/scan_vs_math/scan_vs_math_v1.mp4",
+ "sha256": "56509a6cdb510484f771103e090c3b902d688c4382d49204380d936204adfcca",
+ "delivered_as": "deliveries/scan_vs_math/scan_vs_math_v1_56509a6c.mp4",
+ "caption": "Photo scan vs 14 KB of code",
+ "evidence": {
+  "render_sha": "56509a6cdb510484f771103e090c3b902d688c4382d49204380d936204adfcca",
+  "watch": "output/scan_vs_math/scan_vs_math_v1_watch.json",
+  "watch_notes": "output/scan_vs_math/WATCH_NOTES_scan_vs_math_v1.md",
+  "gates": "output/scan_vs_math/gates_scan_vs_math_v1.json",
+  "listen": "output/scan_vs_math/scan_vs_math_v1_listen.json"
+ }
+}
