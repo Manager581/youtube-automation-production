@@ -23,7 +23,7 @@ def deep(): return 2 ** float(P.zoom(312))
 def texts():
     w = deep(); O, M = P.ORANGE, P.MINT
     return [(0, 125, O, "LEFT: REAL PHOTO", "RIGHT: CODE"), (125, 215, O, "SIZE", f"{MB:.1f} MB PHOTO VS {KB:.1f} KB"), (215, 290, M, "RIGHT HALF", "NO IMAGE FILES. EVERY FIBER IS MATH"),
-            (290, 350, M, f"{w:.1f} MM WIDE", f"THE PHOTO IS DOWN TO {w * DPMM:.0f} PIXELS"), (350, P.CARD, O, "NOW ALL CODE", "A 3D EYE, NO PHOTO IN IT")]
+            (290, 350, M, f"{w:.1f} MM WIDE", f"THE PHOTO IS {w * DPMM:.0f} PIXELS ACROSS"), (350, P.CARD, O, "NOW ALL CODE", "A 3D EYE, NO PHOTO IN IT")]
 P.GAIN = [(0, 1.), (P.CARD, 1.)]; P.LIGHT = [(0, .86), (14, .92), (24, 1.01), (34, 1.42), (45, 1.48), (58, 1.72), (70, 1.70), (84, 1.52), (98, 1.15), (115, 1.08), (160, .95), (190, 1.05), (228, 1.03), (246, .97), (262, .90), (286, .67), (310, .65), (332, .68), (343, 1.14), (352, 1.28), (362, 1.38), (370, 1.16), (378, .82), (386, .84), (410, .78), (440, .77)]      # one exposure for both halves, as a camera would set it: up in the dark iris, down at the bottom of the dive
 P.CAPS = texts(); SHUT = .22; OUT = 335                                     # from this frame on the camera is on its way out; each of those pictures is as wide as the widest moment of its exposure (SHUT, frames either side)
 YAW, PITCH = [(OUT, 0), (350, 0), (386, 24), (440, 31)], [(OUT, 0), (350, 0), (386, 5), (440, 8)]
