@@ -1,0 +1,33 @@
+{
+ "posted": "2027-01-01, on the owner's word: \"and yes post it\", in answer to the caption, the three accounts and the AI label shown in chat",
+ "file": "scan_vs_math_v1_56509a6c.mp4",
+ "sha256": "56509a6cdb510484f771103e090c3b902d688c4382d49204380d936204adfcca (checked in the browser before each upload)",
+ "youtube": {
+  "channel": "Jeff Lawrence @jefflawrence5844",
+  "url": "https://www.youtube.com/shorts/gqo6Q5Yz3Bw",
+  "visibility": "Public",
+  "title": "I asked Claude to rebuild a cobblestone street in 14 KB of code. 🪨",
+  "description": "Left: a 56 MB photo scan. Right: just code. Only one survives the zoom.\n\nIdea: MapSynth by Andreas Xirtus (@andreasxirtus on X). Scan: Poly Haven.\n\n#creativecoding #shaders #claudeai",
+  "made_for_kids": false,
+  "ai_use": "Yes",
+  "checks": "no issues found"
+ },
+ "tiktok": {
+  "account": "bingbingbong_1738",
+  "url": "https://www.tiktok.com/@bingbingbong_1738/video/7726060435128028423",
+  "visibility": "Everyone",
+  "caption": "I asked Claude to rebuild a cobblestone street in 14 KB of code. 🪨\nLeft: a 56 MB photo scan. Right: just code. Only one survives the zoom.\n\nIdea: MapSynth by Andreas Xirtus (@andreasxirtus on X). Scan: Poly Haven.\n\n#creativecoding #shaders #claudeai",
+  "ai_label": true,
+  "checks": "music: no issues. Content check: daily limit used up, not run."
+ },
+ "instagram": {
+  "account": "jeffs_builds_",
+  "url": "https://www.instagram.com/jeffs_builds_/reel/Dhrghy5gkOG/",
+  "visibility": "public account",
+  "caption": "I asked Claude to rebuild a cobblestone street in 14 KB of code. 🪨\nLeft: a 56 MB photo scan. Right: just code. Only one survives the zoom.\n\nIdea: MapSynth by Andreas Xirtus (andreasxirtus on X). Scan: Poly Haven.\n\n#creativecoding #shaders #claudeai",
+  "difference_from_approved_caption": "no @ in front of andreasxirtus: Instagram's editor drops the letters after an @ it cannot link",
+  "ai_label": true,
+  "sound": "our own soundtrack"
+ },
+ "public_check": "read back without signing in: YouTube 200, TikTok status 0. Instagram shows a login page to visitors, so there: is_private false, reel first on the profile, label \"AI content\" visible."
+}
