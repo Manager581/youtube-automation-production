@@ -14,6 +14,8 @@ FPS, N, CARD = 30, 518, 440                                    # length and end 
 WX, WY, WW, WH = 60, 500, 960, 940                             # the window on the 1080x1920 page
 KB = os.path.getsize(HERE + "/street.metal") / 1000            # kilobytes of the file that draws the street
 SCAN_MB = 56.183582                                            # four Poly Haven 4K files: colour, normal, roughness, height
+HEAD = (f"{SCAN_MB:.0f} MB photo scan vs {KB:.0f} KB of code.", "Only one survives the zoom."); CREDIT = "SCAN: POLY HAVEN (CC0) · CODE: CLAUDE"; CHIPS = ("Photo scan, 4K", f"Code, {KB:.0f} KB"); START = 3200.      # words on the page; first frame 3.2 m wide (eye/reel.py sets its own)
+RULER = ((10000, "10 M"), (5000, "5 M"), (2000, "2 M"), (1000, "1 M"), (500, "50 CM"), (200, "20 CM"), (100, "10 CM"), (50, "5 CM"), (20, "2 CM"), (10, "1 CM"), (5, "5 MM"), (2, "2 MM"), (1, "1 MM"))
 ORANGE, MINT, INK, PAPER, GREY = (255, 122, 26), (92, 242, 178), (9, 9, 11), (244, 243, 240), (150, 150, 156)
 # ---------- the move ----------
 # zoom pulses: start frame, end frame, octaves (minus = closer); each one jumps off fast and eases out
@@ -25,9 +27,10 @@ def ease(u, a=.9, b=2.0):
 def keys(f, K):                                                # smooth curve through (frame, value) points, no overshoot
     from scipy.interpolate import PchipInterpolator; return PchipInterpolator([k[0] for k in K], [k[1] for k in K])(np.clip(f, K[0][0], K[-1][0]))
 def zoom(f):
-    f = np.asarray(f, float); z = np.full_like(f, math.log2(3200.)); g = np.arange(0, CARD + 2, .25); d = np.cumsum(np.interp(g, [k[0] for k in DRIFT], [k[1] for k in DRIFT])) * .25
+    f = np.asarray(f, float); z = np.full_like(f, math.log2(START)); g = np.arange(0, CARD + 2, .25); d = np.cumsum(np.interp(g, [k[0] for k in DRIFT], [k[1] for k in DRIFT])) * .25
     for a, b, o in PULSE: z = z + o * (ease((f - a) / (b - a)) if o < 0 else ease((f - a) / (b - a), 1.1, 1.7))
     return z + np.interp(f, g, d)
+def near(f): return zoom(f)                                     # the dive as the sound follows it, on the scale of the first reel
 def cam(f):
     z = float(zoom(f)); w = 2 ** z; out = float(keys(f, [(335, 0), (384, 1), (440, 1)]))      # the way out swings round to another view
     yaw = float(keys(f, [(0, -6), (70, -2.5), (130, -3.5), (229, 5), (290, 1.0), (332, -3.5), (341, -3), (386, 27), (440, 33)]))
@@ -71,8 +74,8 @@ def page():
     im = backdrop(); S = SS
     def d(c):
         c.rectangle([WX * S, 242 * S, (WX + 16) * S, 258 * S], fill=ORANGE); put(c, (WX + 32) * S, 259 * S, "JEFFS BUILDS · DEMO", F("monob", 25 * S), PAPER, 4.2 * S)
-        f = F("head", 57 * S); put(c, WX * S, 336 * S, f"{SCAN_MB:.0f} MB photo scan vs {KB:.0f} KB of code.", f, PAPER, -.6 * S); put(c, WX * S, 402 * S, "Only one survives the zoom.", f, PAPER, -.6 * S)
-        c.rectangle([WX * S, 447 * S, (WX + 34) * S, 451 * S], fill=ORANGE); put(c, (WX + 50) * S, 457 * S, "SCAN: POLY HAVEN (CC0) · CODE: CLAUDE", F("mono", 23 * S), GREY, 1.6 * S)
+        f = F("head", 57 * S); put(c, WX * S, 336 * S, HEAD[0], f, PAPER, -.6 * S); put(c, WX * S, 402 * S, HEAD[1], f, PAPER, -.6 * S)
+        c.rectangle([WX * S, 447 * S, (WX + 34) * S, 451 * S], fill=ORANGE); put(c, (WX + 50) * S, 457 * S, CREDIT, F("mono", 23 * S), GREY, 1.6 * S)
     over(im, layer(1080, 1920, d), 0, 0); return im
 def chip(s, accent):
     f = F("mono", 23 * SS); w = int(text_w(s, f, 0) / SS) + 48
@@ -80,7 +83,7 @@ def chip(s, accent):
     return layer(w, 42, d)
 def bar(f):
     z = float(zoom(f)); ppm = WW / 2 ** z
-    for L, s in ((10000, "10 M"), (5000, "5 M"), (2000, "2 M"), (1000, "1 M"), (500, "50 CM"), (200, "20 CM"), (100, "10 CM"), (50, "5 CM"), (20, "2 CM"), (10, "1 CM"), (5, "5 MM"), (2, "2 MM"), (1, "1 MM")):
+    for L, s in RULER:
         if L * ppm <= 230: break
     w = L * ppm; f2 = F("monob", 22 * SS); tw = text_w(s, f2, 0) / SS; W = int(w + tw) + 44
     def d(c):
@@ -100,7 +103,7 @@ def lift(w, f): k = float(keys(f, GAIN)); return w * k / (1 + (k - 1) * w)
 def outq(u): u = min(1, max(0, u)); return 1 - (1 - u) ** 3
 class Page:
     def __init__(s):
-        s.base = page(); s.caps = [caption(c) for c in CAPS]; s.knob = knob(); s.ca, s.cb = chip("Photo scan, 4K", (190, 190, 196)), chip(f"Code, {KB:.0f} KB", ORANGE); s.card = backdrop()
+        s.base = page(); s.caps = [caption(c) for c in CAPS]; s.knob = knob(); s.ca, s.cb = chip(CHIPS[0], (190, 190, 196)), chip(CHIPS[1], ORANGE); s.card = backdrop()
         y, x = np.mgrid[0:WH, 0:WW]; r = 16; q = np.hypot(np.maximum(0, np.maximum(r - .5 - x, x - (WW - r - .5))), np.maximum(0, np.maximum(r - .5 - y, y - (WH - r - .5)))); s.mask = np.clip(r + .5 - q, 0, 1)[..., None].astype(np.float32)
         s.sq = np.ones((100, 100, 4), np.float32) * np.append(np.array(ORANGE, np.float32) / 255, 1); f = F("head", 104 * SS); s.ww = int(text_w("JEFFS BUILDS", f, -1.5 * SS) / SS) + 8; s.word = layer(s.ww, 130, lambda c: put(c, 2 * SS, 100 * SS, "JEFFS BUILDS", f, PAPER, -1.5 * SS))
         s.l1 = layer(1080, 50, lambda c: put(c, 540 * SS, 36 * SS, "@JEFFS_BUILDS_", F("mono", 30 * SS), PAPER, 4 * SS, "m")); s.l2 = layer(1080, 50, lambda c: put(c, 540 * SS, 36 * SS, "IDEA: MAPSYNTH BY @ANDREASXIRTUS", F("mono", 23 * SS), GREY, 2 * SS, "m"))

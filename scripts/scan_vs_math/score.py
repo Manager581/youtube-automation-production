@@ -22,7 +22,7 @@ def sweep(x, cut, kind="lp", width=1.3):
         if w.max() > 0: y += w[:, None] * (g.flt(x, None, c) if kind == "lp" else g.flt(x, c / width, min(c * width, 20000)))
     return y
 def loop(n, a, b, lo=None, hi=None): B = np.zeros((N, 2)); g.lay(B, n, T(a), T(b), BAR1, lo, hi); return B
-z = film.zoom(np.minimum(tt, film.CARD)); speed = np.abs(np.gradient(film.zoom(np.arange(0, film.N, .25)), .25)); speed = np.interp(tt, np.arange(0, film.N, .25), speed) * (tt < film.CARD)      # octaves per frame
+z = film.near(np.minimum(tt, film.CARD)); speed = np.abs(np.gradient(film.near(np.arange(0, film.N, .25)), .25)); speed = np.interp(tt, np.arange(0, film.N, .25), speed) * (tt < film.CARD)      # octaves per frame
 depth = 2 ** (10.6 + .40 * (z - 3.58))                          # filter corner: about 1.5 kHz at 12 mm, 14 kHz at 3 m
 depth = np.where(tt < 335, depth, np.maximum(depth, np.interp(tt, [335, 384], [1500, 16000])))
 def music():
@@ -54,15 +54,17 @@ def air():
     f, _, Z = g.stft(sea.T, SR, nperseg=8192, noverlap=6144); w = g.istft(np.abs(Z) * np.exp(2j * np.pi * rng.random(Z.shape)), SR, nperseg=8192, noverlap=6144)[1].T[:N]; w = even(g.flt(w, 120))      # the sea without its bubbles: same colour of sound, loose phases, so only the rush of air is left
     w = w * .1; v = np.clip((speed - .006) / .16, 0, 1.25)
     cut = np.where(tt < 335, 380 + 700 * np.clip((z - 3.5) / 8, 0, 1) + 1300 * v, 340 * 2 ** np.interp(tt, [335, 372], [0, 3.3])); B += sweep(w, cut, "bp", 2.0) * (v ** 1.35)[:, None] * 2.1      # every rush of the camera
+    B += grain(); B[int(STOP * SR):] *= 0; return B
+def grain():                                                    # what the picture is made of; the eye version has water here
     cax = g.rd(g.loop("African Rain Caxixi 01")).astype(np.float64); import librosa
     grains = [g.peak(g.fade(x[max(0, k - 200):k + int(d * SR)], .001, d * .6)) for x, d in ((g.flt(cax, None, 7500), .07),) for k in librosa.onset.onset_detect(y=x.mean(1).astype(np.float32), sr=SR, units="samples", backtrack=False) if k + 9600 < len(x)]
     G = np.zeros((N, 2)); w_mm = 2 ** z
     for i in range(0, N, int(.006 * SR)):                       # sand: many small seeds and sticks while sand flies past, a few while the camera rests in it
         f = tt[i]; near = np.clip(1.4 - abs(np.log2(w_mm[i] / 45)) / 2.6, 0, 1) if f < film.CARD - 4 else 0; p = near * (min(1, speed[i] / .12) * .45 + (.045 if 286 < f < 335 else 0))
         if rng.random() < p: x = grains[rng.integers(len(grains))]; x = g.bend(x, float(rng.uniform(-10, -1))); g.add(G, i / SR + float(rng.uniform(0, .02)), x, float(rng.uniform(-36, -25)), float(rng.uniform(-.7, .7)))      # loose timing: an even grid of 6 ms would buzz
-    B += G; B[int(STOP * SR):] *= 0; return B
-if __name__ == "__main__":
-    out = sys.argv[1].rstrip("/") + "/"; g.CACHE = out + "cache/"; os.makedirs(g.CACHE, exist_ok=True); M = music(); m = sum(M.values())
+    return G
+def main(out):
+    out = out.rstrip("/") + "/"; g.CACHE = out + "cache/"; os.makedirs(g.CACHE, exist_ok=True); M = music(); m = sum(M.values())
     duck = 1 - .32 * np.exp(-np.maximum(0, tt[:, None] - np.array([p[0] for p in film.PULSE[1:]] + [380.])) / 5.) * (tt[:, None] >= np.array([p[0] for p in film.PULSE[1:]] + [380.])); m = m * duck.min(1)[:, None]      # the music leans back for every kick
     def ride(x):
         """a slow hand on the fader: the music and the air stay within about a decibel until the stop"""
@@ -76,3 +78,4 @@ if __name__ == "__main__":
         y = y * ends; sf.write(out + "mix.wav", y, SR, subtype="PCM_24"); q = g.lufs(out + "mix.wav"); gain *= g.lin((-14.0 - q["I"]) * .9)
     print("mix", q, "| length", round(len(y) / SR, 4)); print("level of each part, dB:", {n: round(float(20 * np.log10(np.sqrt((v ** 2).mean()) + 1e-9)), 1) for n, v in {**M, "hits": h, "air": a}.items()})
     r = np.sqrt((y[:len(y) // 12000 * 12000].reshape(-1, 12000, 2) ** 2).mean((1, 2))); print("dB per quarter second:", " ".join(f"{20 * np.log10(v + 1e-6):.0f}" for v in r))
+if __name__ == "__main__": main(sys.argv[1])

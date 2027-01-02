@@ -1,0 +1,87 @@
+{
+ "lane": "scan_vs_math_eye",
+ "subject": "A human eye: a real photo on the left, the same eye built by code on the right, one zoom from 22 mm to 0.2 mm, then round the code eye in 3D",
+ "reference": "https://www.instagram.com/reels/Dhf_yG9h2_g/",
+ "spec": {
+  "frames": 518,
+  "fps": 30,
+  "w": 1080,
+  "h": 1920
+ },
+ "prototypes_required": [],
+ "budget": {
+  "stills": 0,
+  "clips": 0,
+  "retakes": 0,
+  "extra_credits": 0
+ },
+ "owner_words": [
+  "sorry can you make this but using a human eye instead?"
+ ],
+ "stage": 6,
+ "voice": "none",
+ "voice_note": "No narrator: same format and same reference as the cobblestone reel (music only). Graded against the original frame by frame.",
+ "no_clips_note": "Nothing in this reel comes from an image or video generator. The right half is scripts/scan_vs_math/eye/eye.py (camera and light: shoot.py), rendered in Blender; the left half is the photo \"Eye Contact\" by Jordan Whitfield (Unsplash, CC0, Wikimedia Commons), only cropped, zoomed and given the same exposure as the right half.",
+ "promise": {
+  "claim": "a 12 MB photo and 40 KB of code show the same eye; only one survives the zoom",
+  "proof_shots": [
+   "SPLIT"
+  ],
+  "by_s": 3.0
+ },
+ "ledger": "assets/scan_vs_math_eye/CLIP_LEDGER.json",
+ "style_profile": "assets/scan_vs_math/gates/style_profile.json",
+ "gates": {
+  "hook": {
+   "cmd": [
+    "hook",
+    "--video",
+    "{render}",
+    "--targets",
+    "assets/scan_vs_math/gates/hook_targets.json",
+    "--t1",
+    "17.27"
+   ],
+   "needs": [
+    "{render}",
+    "assets/scan_vs_math/gates/hook_targets.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  },
+  "listen": {
+   "cmd": [
+    "listen",
+    "--video",
+    "{render}",
+    "--targets",
+    "assets/scan_vs_math/gates/listen_targets.json",
+    "--t1",
+    "17.27"
+   ],
+   "needs": [
+    "{render}",
+    "assets/scan_vs_math/gates/listen_targets.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  },
+  "watch": {
+   "cmd": [
+    "watch",
+    "--video",
+    "{render}",
+    "--lane",
+    "assets/scan_vs_math_eye/lane.json",
+    "--profile",
+    "assets/scan_vs_math/gates/style_profile.json"
+   ],
+   "needs": [
+    "{render}",
+    "assets/scan_vs_math/gates/style_profile.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  }
+ }
+}
