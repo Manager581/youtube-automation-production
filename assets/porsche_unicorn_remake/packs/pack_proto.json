@@ -1,0 +1,12 @@
+{
+ "prototype": true,
+ "clips": [
+  {
+   "shot": "S11",
+   "seed": "stills/S11.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the man on the hood tips his cap and grins, jacket and shrubs move in the wind"
+  }
+ ]
+}

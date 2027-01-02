@@ -1,0 +1,14 @@
+{
+ "reference": "research/porsche_unicorn_remake/ref_DhLokgRRUFO/ref_0.mp4",
+ "t0": 0.0,
+ "t1": 11.15,
+ "band": 0.35,
+ "measured": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 2.1,
+  "silent_frac": 0.0,
+  "longest_silence_s": 0,
+  "max_dip_lu": 4.4,
+  "floor_lufs": -18.5
+ }
+}

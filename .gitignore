@@ -110,3 +110,13 @@ assets/shrinking_planet/music/*.mp3
 research/mrbeast_teardown/hook_grammar/stems/
 research/mrbeast_teardown/hook_grammar/ref_hook_45s.mp4
 research/mrbeast_teardown/hook_grammar/ref_selftest_watch_strips/
+
+# 911 Turbo / unicorn remake: Jeff's face photo, stills and clips stay on this Mac; the creator's reel is never committed
+assets/porsche_unicorn_remake/refs/*.jpg
+assets/porsche_unicorn_remake/stills/
+assets/porsche_unicorn_remake/seeds/
+assets/porsche_unicorn_remake/clips/
+research/porsche_unicorn_remake/
+# its two helpers compiled from vt/*.m on this Mac
+scripts/porsche_unicorn_remake/vt/vtfx
+scripts/porsche_unicorn_remake/vt/cut

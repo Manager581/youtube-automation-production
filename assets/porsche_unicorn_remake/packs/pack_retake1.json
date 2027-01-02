@@ -1,0 +1,12 @@
+{
+ "clips": [
+  {
+   "shot": "S01c",
+   "seed": "stills/S01c.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "front wheel close, camera creeps in, rain beads hold still",
+   "retake": "take one: running water on the fender looks like scratches in the paint, on the first shot the eye rests on"
+  }
+ ]
+}

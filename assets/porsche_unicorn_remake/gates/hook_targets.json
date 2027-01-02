@@ -1,0 +1,17 @@
+{
+ "reference": "research/porsche_unicorn_remake/ref_DhLokgRRUFO/ref_0.mp4",
+ "t0": 0.0,
+ "t1": 11.15,
+ "band": 0.35,
+ "measured": {
+  "hard_cuts": 5,
+  "transitions": 29,
+  "transitions_first12s": 29,
+  "longest_gap_s": 2.32,
+  "onsets_per_min": 231.4,
+  "cut_on_onset_rate": 1.0,
+  "integrated_lufs": -14.1,
+  "lra_lu": 2.1,
+  "max_dip_lu": 5.4
+ }
+}

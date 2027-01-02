@@ -1,0 +1,20 @@
+{
+ "clips": [
+  {
+   "shot": "S15",
+   "seed": "stills/S15.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "front with both doors open, lamps flare, shrubs move",
+   "retake": "take one: the small crest on the hood swells to a giant sticker"
+  },
+  {
+   "shot": "S16",
+   "seed": "stills/S16.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "rear three quarter, exhaust puffs from the tailpipes",
+   "retake": "take one: the single oval tailpipe splits into two round ones"
+  }
+ ]
+}

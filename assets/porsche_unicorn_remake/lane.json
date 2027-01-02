@@ -1,0 +1,126 @@
+{
+ "lane": "porsche_unicorn_remake",
+ "subject": "Porsche 911 Turbo (992) in jet black, plate 911 TURBO; Jeff from his own photo; a giant plush pink unicorn in place of the teddy bear",
+ "reference": "https://www.instagram.com/p/DhLokgRRUFO/",
+ "spec": {
+  "frames": 669,
+  "fps": 60,
+  "w": 1080,
+  "h": 1920
+ },
+ "prototypes_required": [
+  "grok_imagine_i2v_hero"
+ ],
+ "budget": {
+  "stills": 22,
+  "clips": 21,
+  "retakes": 8,
+  "extra_credits": 0
+ },
+ "owner_words": [
+  "remake this video,same hyper realism",
+  "but with a porsche 911 turbo - put me in the frame, and a pink unicorn instead of the bear",
+  "my fault i meant this one: https://www.instagram.com/p/DhLokgRRUFO/",
+  "Yes, animate it"
+ ],
+ "owner_approved_look": {
+  "date": "2027-01-01",
+  "words": "Yes, animate it",
+  "question": "Is this the look you want me to animate?",
+  "stills": [
+   "stills/M00.png",
+   "stills/S11.png",
+   "stills/S12.png",
+   "stills/S17.png"
+  ],
+  "told": "one test clip of Jeff first; the rest (about 20 clips, up to 8 retakes) only if it holds; no extra credits; Jeff also in the closing shot beside the unicorn; more tilt in the edit"
+ },
+ "stage": 6,
+ "voice": "none",
+ "voice_note": "No narrator, like the original (whisper hears no speech in it). Owner's rule for such reels: \"i don't have a delivery check for a voice over, thee's no voice ove in the original video\" (2026-12-31). Graded against the original frame by frame instead.",
+ "promise": {
+  "claim": "a black 911 Turbo that looks filmed, not drawn",
+  "proof_shots": [
+   "S01w"
+  ],
+  "by_s": 3.0
+ },
+ "made": {
+  "stills": 26,
+  "clips": 21,
+  "retakes": 3,
+  "extra_credits": 0,
+  "why_more_stills_than_planned": "22 were planned; 4 more: S01w (the wide view needed for the opening flight), S09b2 (the crest stood upright while the plate ran sideways), S05b and S08a2 (silver spoke edges while every other shot has black wheels). Unmetered ChatGPT subscription.",
+  "why_retakes": {
+   "S01c": "running water on the fender looked like scratches",
+   "S15": "the crest swelled to a giant sticker",
+   "S16": "the oval tailpipe split into two round ones"
+  }
+ },
+ "ledger": "assets/porsche_unicorn_remake/CLIP_LEDGER.json",
+ "style_profile": "assets/porsche_unicorn_remake/gates/style_profile.json",
+ "gates": {
+  "bank": {
+   "cmd": [
+    "bank",
+    "--ledger",
+    "assets/porsche_unicorn_remake/CLIP_LEDGER.json"
+   ],
+   "needs": [
+    "assets/porsche_unicorn_remake/CLIP_LEDGER.json"
+   ],
+   "from_stage": 5
+  },
+  "hook": {
+   "cmd": [
+    "hook",
+    "--video",
+    "{render}",
+    "--targets",
+    "assets/porsche_unicorn_remake/gates/hook_targets.json",
+    "--t1",
+    "11.15"
+   ],
+   "needs": [
+    "{render}",
+    "assets/porsche_unicorn_remake/gates/hook_targets.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  },
+  "listen": {
+   "cmd": [
+    "listen",
+    "--video",
+    "{render}",
+    "--targets",
+    "assets/porsche_unicorn_remake/gates/listen_targets.json",
+    "--t1",
+    "11.15"
+   ],
+   "needs": [
+    "{render}",
+    "assets/porsche_unicorn_remake/gates/listen_targets.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  },
+  "watch": {
+   "cmd": [
+    "watch",
+    "--video",
+    "{render}",
+    "--lane",
+    "assets/porsche_unicorn_remake/lane.json",
+    "--profile",
+    "assets/porsche_unicorn_remake/gates/style_profile.json"
+   ],
+   "needs": [
+    "{render}",
+    "assets/porsche_unicorn_remake/gates/style_profile.json"
+   ],
+   "from_stage": 6,
+   "hook_window": true
+  }
+ }
+}

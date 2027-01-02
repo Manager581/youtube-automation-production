@@ -1,0 +1,144 @@
+{
+ "clips": [
+  {
+   "shot": "S01w",
+   "seed": "stills/S01w.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "camera rushes in from the whole car to the front wheel"
+  },
+  {
+   "shot": "S01c",
+   "seed": "stills/S01c.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "front wheel close, water runs off the tyre and fender"
+  },
+  {
+   "shot": "S02",
+   "seed": "stills/S02.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "front dead on, headlights burn brighter, mist drifts through the pines"
+  },
+  {
+   "shot": "S03",
+   "seed": "stills/S03.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "near headlight close, lamps flare, mist"
+  },
+  {
+   "shot": "S04",
+   "seed": "stills/S04.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "front offset, lamps on, wet gravel"
+  },
+  {
+   "shot": "S05",
+   "seed": "stills/S05b.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "rear quarter side, tail light glows, trees move"
+  },
+  {
+   "shot": "S06",
+   "seed": "stills/S06.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "front fender and windscreen, drops run down the glass"
+  },
+  {
+   "shot": "S07",
+   "seed": "stills/S07.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "rear dead on, red light strip comes on, exhaust vapour, mist"
+  },
+  {
+   "shot": "S08a",
+   "seed": "stills/S08a2.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "rear three quarter tilted, pines move in the wind"
+  },
+  {
+   "shot": "S08b",
+   "seed": "stills/S08b.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "rear wheel close, drops fall from the arch"
+  },
+  {
+   "shot": "S09a",
+   "seed": "stills/S09a.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "front tilted, lamps flare"
+  },
+  {
+   "shot": "S09b",
+   "seed": "stills/S09b.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "nose badge macro, drops bead and run on the paint"
+  },
+  {
+   "shot": "S10",
+   "seed": "stills/S10.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "rear tilted, red light strip pulses, mist"
+  },
+  {
+   "shot": "S12",
+   "seed": "stills/S12.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "the plush unicorn hangs out of the window, mane, ribbon and fur blow in the wind, it rocks a little"
+  },
+  {
+   "shot": "S13a",
+   "seed": "stills/S13a.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "side and front wheel, clouds race in the black paint"
+  },
+  {
+   "shot": "S13b",
+   "seed": "stills/S13b.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "front three quarter from above, clouds race in the glass"
+  },
+  {
+   "shot": "S14",
+   "seed": "stills/S14.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "rear quarter and wheel, dust blows over the gravel"
+  },
+  {
+   "shot": "S15",
+   "seed": "stills/S15.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "front with both doors open, lamps flare, shrubs move"
+  },
+  {
+   "shot": "S16",
+   "seed": "stills/S16.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "rear three quarter, exhaust puffs from the tailpipes"
+  },
+  {
+   "shot": "S17",
+   "seed": "stills/S17b.png",
+   "gen_s": 6,
+   "setting": "grok_imagine_i2v_hero",
+   "what": "closing shot: Jeff sits on the hood with his arm around the unicorn, camera pushes in"
+  }
+ ]
+}
